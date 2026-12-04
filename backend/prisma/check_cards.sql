@@ -1,0 +1,1 @@
+SELECT id, uid, "userId", tipe, status FROM rfid_cards WHERE "tenantId" = 'a1b2c3d4-e5f6-4a1b-8c2d-3e4f5a6b7c8d';

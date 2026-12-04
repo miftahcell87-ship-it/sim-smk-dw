@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unduh Aplikasi DW REV.4.0 (Android & Windows) - SMKS Dharma Wanita Kromengan</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --accent: #10b981;
+      --bg: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.7);
+      --border: rgba(255, 255, 255, 0.1);
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    body {
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 16px;
+    }
+    .container {
+      max-width: 680px;
+      width: 100%;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .logo-badge {
+      width: 76px;
+      height: 76px;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.4);
+    }
+    .logo-badge svg {
+      width: 44px;
+      height: 44px;
+      fill: #ffffff;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+    .tagline {
+      font-size: 14px;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+    .school-pill {
+      display: inline-block;
+      margin-top: 10px;
+      background: rgba(2, 132, 199, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #38bdf8;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+    }
+    .download-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .btn-download {
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #fff;
+      text-decoration: none;
+      padding: 16px 20px;
+      border-radius: 16px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .btn-download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -6px rgba(2, 132, 199, 0.5);
+      background: linear-gradient(135deg, #0369a1, #0284c7);
+    }
+    .btn-download.windows {
+      background: linear-gradient(135deg, #334155, #1e293b);
+      border-color: rgba(255,255,255,0.1);
+    }
+    .btn-download.windows:hover {
+      background: linear-gradient(135deg, #475569, #334155);
+      box-shadow: 0 12px 24px -6px rgba(0,0,0,0.4);
+    }
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 16px;
+      flex-shrink: 0;
+    }
+    .btn-text {
+      flex: 1;
+      text-align: left;
+    }
+    .btn-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .btn-meta {
+      font-size: 12px;
+      opacity: 0.8;
+      font-weight: 500;
+    }
+    .arrow-icon {
+      margin-left: 12px;
+      opacity: 0.7;
+    }
+    .guide-box {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-sub);
+    }
+    .guide-title {
+      color: #f1f5f9;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .guide-steps {
+      padding-left: 20px;
+      margin-top: 8px;
+    }
+    .guide-steps li {
+      margin-bottom: 6px;
+    }
+    .web-portal-link {
+      display: block;
+      text-align: center;
+      margin-top: 24px;
+      color: #38bdf8;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .web-portal-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo-badge">
+        <svg viewBox="0 0 24 24"><path d="M12 3L1 9L12 15L21 10.09V17H23V9M5 13.18V17.18L12 21L19 17.18V13.18L12 17L5 13.18Z"/></svg>
+      </div>
+      <h1>Unduh DW REV.4.0 Super App</h1>
+      <p class="tagline">Aplikasi Resmi SMKS Dharma Wanita Kromengan, Kab. Malang</p>
+      <div class="school-pill">NPSN: 20517715 &bull; Versi 4.0.0-PROD</div>
+    </div>
+
+    <div class="card">
+      <div class="download-grid">
+        <!-- Tombol Download APK Android -->
+        <a href="/download/DW_REV_4_0.apk" class="btn-download" download="DW_REV_4_0.apk">
+          <div class="icon-box">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="#ffffff"><path d="M16.6 6.8L18.4 3.7C18.6 3.4 18.5 3 18.2 2.8C17.9 2.6 17.5 2.7 17.3 3L15.4 6.3C14.3 5.8 13.2 5.5 12 5.5C10.8 5.5 9.7 5.8 8.6 6.3L6.7 3C6.5 2.7 6.1 2.6 5.8 2.8C5.5 3 5.4 3.4 5.6 3.7L7.4 6.8C4.3 8.5 2.2 11.7 2 15.5H22C21.8 11.7 19.7 8.5 16.6 6.8M7.5 11.5C6.9 11.5 6.5 11 6.5 10.5C6.5 9.9 7 9.5 7.5 9.5C8.1 9.5 8.5 10 8.5 10.5C8.5 11 8.1 11.5 7.5 11.5M16.5 11.5C15.9 11.5 15.5 11 15.5 10.5C15.5 9.9 16 9.5 16.5 9.5C17.1 9.5 17.5 10 17.5 10.5C17.5 11 17 11.5 16.5 11.5Z"/></svg>
+          </div>
+          <div class="btn-text">
+            <div class="btn-title">Unduh APK Android (DW REV.4.0)</div>
+            <div class="btn-meta">DW_REV_4_0.apk (Terbaru)</div>
+          </div>
+          <div class="arrow-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+          </div>
+        </a>
+
+        <!-- Tombol Download Windows Desktop EXE -->
+        <a href="/SMK-Dharma-Wanita-Kromengan-Desktop.exe" class="btn-download windows" download="SMK-Dharma-Wanita-Kromengan-Desktop.exe">
+          <div class="icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
+          </div>
+          <div class="btn-text">
+            <div class="btn-title">Aplikasi Desktop Windows (.exe)</div>
+            <div class="btn-meta">SMK-Dharma-Wanita-Kromengan-Desktop.exe (8 KB)</div>
+          </div>
+          <div class="arrow-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Panduan Instalasi -->
+    <div class="card">
+      <div class="guide-box">
+        <div class="guide-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#38bdf8"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          Cara Pasang di HP Android:
+        </div>
+        <ol class="guide-steps">
+          <li>Klik tombol <strong>"Unduh APK Android"</strong> di atas.</li>
+          <li>Buka file yang baru diunduh melalui notifikasi download atau File Manager.</li>
+          <li>Jika muncul peringatan <em>"Instal aplikasi dari sumber tidak dikenal"</em>, pilih <strong>Setelan / Pengaturan</strong> lalu aktifkan <strong>"Izinkan dari sumber ini"</strong>.</li>
+          <li>Tekan <strong>Instal</strong> dan tunggu proses selesai. Buka aplikasi dan masukkan akun sekolah Anda.</li>
+        </ol>
+      </div>
+    </div>
+
+    <a href="/" class="web-portal-link">&larr; Buka Portal Web Login Langsung (Browser)</a>
+  </div>
+</body>
+</html>

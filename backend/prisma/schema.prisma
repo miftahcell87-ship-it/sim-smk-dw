@@ -1,0 +1,3068 @@
+// ============================================================
+// SIM-SMK SUPER APP — PRISMA SCHEMA
+// Multi-Tenant, 30 Modul, 32 Roles, ~170 Tabel
+// ============================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================
+// A. MULTI-TENANT & AUTH
+// ============================================================
+
+model Tenant {
+  id        String   @id @default(uuid())
+  kode      String   @unique
+  nama      String
+  npsn      String?
+  alamat    String?
+  kota      String?
+  provinsi  String?
+  telepon   String?
+  email     String?
+  website   String?
+  logo      String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  configs TenantConfig[]
+  users   User[]
+
+  @@map("tenants")
+}
+
+model TenantConfig {
+  id        String   @id @default(uuid())
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id])
+  key       String
+  value     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tenantId, key])
+  @@map("tenant_configs")
+}
+
+model User {
+  id           String    @id @default(uuid())
+  tenantId     String?
+  tenant       Tenant?   @relation(fields: [tenantId], references: [id])
+  username     String
+  email        String?
+  password     String
+  nama         String
+  avatar       String?
+  role         Role      @default(SISWA)
+  isActive     Boolean   @default(true)
+  lastLogin    DateTime?
+  refreshToken String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  siswa               Siswa?
+  gtk                 Gtk?
+  orangTua            OrangTua?
+  alumni              Alumni?
+  notifications       Notification[]
+  sentMessages        ChatMessage[]        @relation("sender")
+  chatMembers         ChatMember[]
+  surveyResponses     SurveyResponse[]
+  helpTicketsCreated  HelpTicket[]         @relation("ticketCreator")
+  helpTicketsAssigned HelpTicket[]         @relation("ticketAssignee")
+  pengumuman          Pengumuman[]
+  suratDibuat         Surat[]              @relation("suratPembuat")
+  logActivities       LogActivity[]
+  absensiHarianSiswa  AbsensiHarianSiswa[]
+  absensiHarianGtk    AbsensiHarianGtk[]
+  rfidCards           RfidCard[]
+  marketplaceToko     MarketplaceToko[]
+  marketplaceOrders   MarketplaceOrder[]   @relation("orderBuyer")
+  ewalletAkun         EwalletAkun?
+  galeriUploads       GaleriItem[]
+
+  @@unique([tenantId, username])
+  @@index([tenantId, role])
+  @@map("users")
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN_SEKOLAH
+  KEPALA_SEKOLAH
+  WAKA_KURIKULUM
+  WAKA_KESISWAAN
+  WAKA_SARPRAS
+  WAKA_HUMAS
+  KTU
+  STAF_TU
+  BENDAHARA
+  OPERATOR
+  KAPROG_TSM
+  KAPROG_TKJ
+  GURU
+  WALI_KELAS
+  KOORDINATOR_BK
+  GURU_BK
+  KEPALA_BENGKEL
+  KEPALA_LAB_IPAS
+  KEPALA_LAB_KOMPUTER
+  TEKNISI_LABORAN
+  KEPALA_PERPUSTAKAAN
+  PETUGAS_PERPUSTAKAAN
+  SATPAM
+  PETUGAS_UKS
+  PETUGAS_KANTIN
+  PETUGAS_MARKETPLACE
+  SOPIR
+  PETUGAS_KEBERSIHAN
+  ORANG_TUA
+  SISWA
+  ALUMNI
+}
+
+model LogActivity {
+  id        String   @id @default(uuid())
+  tenantId  String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  action    String
+  module    String
+  detail    String?
+  ipAddress String?
+  createdAt DateTime @default(now())
+
+  @@map("log_activities")
+  @@index([tenantId, createdAt])
+  @@index([tenantId, module, createdAt])
+}
+
+model Notification {
+  id            String   @id @default(uuid())
+  tenantId      String?
+  userId        String
+  user          User     @relation(fields: [userId], references: [id])
+  title         String
+  body          String
+  type          String
+  referenceId   String?
+  referenceType String?
+  isRead        Boolean  @default(false)
+  createdAt     DateTime @default(now())
+
+  @@map("notifications")
+  @@index([userId, isRead, createdAt])
+}
+
+// ============================================================
+// B. PROFIL SEKOLAH
+// ============================================================
+
+model ProfilSekolah {
+  id               String   @id @default(uuid())
+  tenantId         String   @unique
+  npsn             String?
+  namaSekolah      String
+  statusSekolah    String?
+  bentukPendidikan String?
+  akreditasi       String?
+  kurikulum        String?
+  alamat           String?
+  rt               String?
+  rw               String?
+  kelurahan        String?
+  kecamatan        String?
+  kota             String?
+  provinsi         String?
+  kodePos          String?
+  latitude         Float?
+  longitude        Float?
+  radiusAbsensi    Int?     @default(100)
+  telepon          String?
+  fax              String?
+  email            String?
+  website          String?
+  logo             String?
+  visi             String?
+  misi             String?
+  tujuan           String?
+  sejarah          String?
+  kopSurat         String?
+  stempelDigital   String?
+  ttdKepsek        String?
+  ttdKtu           String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@map("profil_sekolah")
+}
+
+model StrukturOrganisasi {
+  id        String   @id @default(uuid())
+  tenantId  String
+  jabatan   String
+  nama      String
+  gtkId     String?
+  urutan    Int      @default(0)
+  parentId  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("struktur_organisasi")
+}
+
+model ProgramKeahlian {
+  id            String   @id @default(uuid())
+  tenantId      String
+  kode          String
+  nama          String
+  kepalaProgram String?
+  deskripsi     String?
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  rombels Rombel[]
+
+  @@unique([tenantId, kode])
+  @@map("program_keahlian")
+}
+
+model TahunAjaran {
+  id             String   @id @default(uuid())
+  tenantId       String
+  nama           String
+  semester       Int
+  tanggalMulai   DateTime
+  tanggalSelesai DateTime
+  isActive       Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  rombels Rombel[]
+
+  @@unique([tenantId, nama, semester])
+  @@map("tahun_ajaran")
+}
+
+// ============================================================
+// C. GTK
+// ============================================================
+
+model Gtk {
+  id                 String    @id @default(uuid())
+  tenantId           String
+  userId             String    @unique
+  user               User      @relation(fields: [userId], references: [id])
+  nip                String?
+  nuptk              String?
+  nik                String?
+  namaLengkap        String
+  tempatLahir        String?
+  tanggalLahir       DateTime?
+  jenisKelamin       String?
+  agama              String?
+  alamat             String?
+  telepon            String?
+  email              String?
+  pendidikanTerakhir String?
+  jurusan            String?
+  universitas        String?
+  tahunLulus         Int?
+  statusKepegawaian  String?
+  jabatan            String?
+  bidangKeahlian     String?
+  sertifikasi        Boolean?  @default(false)
+  nomorSertifikasi   String?
+  masaKerjaTahun     Int?
+  masaKerjaBulan     Int?
+  foto               String?
+  isActive           Boolean   @default(true)
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  bebanMengajar    BebanMengajar[]
+  jadwalMengajar   JadwalPelajaran[]
+  kinerjaPenilaian GtkKinerja[]
+  pelatihan        GtkPelatihan[]
+  supervisiSebagai Supervisi[]       @relation("supervisiGuru")
+  supervisiOleh    Supervisi[]       @relation("supervisiSupervisor")
+  waliKelas        Rombel[]
+  absensiPerMapel  AbsensiPerMapel[]
+  pembimbingPkl    PrakerinSiswa[]
+  tugasTambahan    TugasTambahan[]
+
+  @@index([tenantId, isActive])
+  @@map("gtk")
+}
+
+model GtkKinerja {
+  id             String   @id @default(uuid())
+  tenantId       String
+  gtkId          String
+  gtk            Gtk      @relation(fields: [gtkId], references: [id])
+  tahunAjaran    String
+  semester       Int
+  sasaranKinerja String?
+  targetKinerja  String?
+  realisasi      String?
+  nilai          Float?
+  predikat       String?
+  catatan        String?
+  penilaiId      String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@map("gtk_kinerja")
+}
+
+model GtkPelatihan {
+  id             String    @id @default(uuid())
+  tenantId       String
+  gtkId          String
+  gtk            Gtk       @relation(fields: [gtkId], references: [id])
+  nama           String
+  penyelenggara  String?
+  jenis          String?
+  tanggalMulai   DateTime?
+  tanggalSelesai DateTime?
+  jamPelatihan   Int?
+  sertifikat     String?
+  createdAt      DateTime  @default(now())
+
+  @@map("gtk_pelatihan")
+}
+
+model BebanMengajar {
+  id            String        @id @default(uuid())
+  tenantId      String
+  gtkId         String
+  gtk           Gtk           @relation(fields: [gtkId], references: [id])
+  tahunAjaranId String
+  mapelId       String
+  mapel         MataPelajaran @relation(fields: [mapelId], references: [id])
+  rombelId      String
+  rombel        Rombel        @relation(fields: [rombelId], references: [id])
+  jamPerMinggu  Int           @default(0)
+  createdAt     DateTime      @default(now())
+
+  @@map("beban_mengajar")
+}
+
+model Supervisi {
+  id           String   @id @default(uuid())
+  tenantId     String
+  guruId       String
+  guru         Gtk      @relation("supervisiGuru", fields: [guruId], references: [id])
+  supervisorId String
+  supervisor   Gtk      @relation("supervisiSupervisor", fields: [supervisorId], references: [id])
+  jenis        String
+  tanggal      DateTime
+  instrumen    String?
+  hasil        String?
+  nilaiTotal   Float?
+  catatan      String?
+  rtl          String?
+  statusRtl    String?  @default("BELUM")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("supervisi")
+}
+
+// ============================================================
+// D. SISWA & KESISWAAN
+// ============================================================
+
+model Siswa {
+  id                String    @id @default(uuid())
+  tenantId          String
+  userId            String    @unique
+  user              User      @relation(fields: [userId], references: [id])
+  nis               String?
+  nisn              String?
+  nik               String?
+  namaLengkap       String
+  tempatLahir       String?
+  tanggalLahir      DateTime?
+  jenisKelamin      String?
+  agama             String?
+  alamat            String?
+  rt                String?
+  rw                String?
+  kelurahan         String?
+  kecamatan         String?
+  kota              String?
+  provinsi          String?
+  kodePos           String?
+  telepon           String?
+  email             String?
+  asalSekolah       String?
+  tanggalMasuk      DateTime?
+  rombelId          String?
+  rombel            Rombel?   @relation(fields: [rombelId], references: [id])
+  programKeahlianId String?
+  namaAyah          String?
+  namaIbu           String?
+  teleponOrtu       String?
+  pekerjaanAyah     String?
+  pekerjaanIbu      String?
+  penghasilanOrtu   String?
+  golonganDarah     String?
+  tinggiBadan       Float?
+  beratBadan        Float?
+  riwayatPenyakit   String?
+  alergi            String?
+  foto              String?
+  statusSiswa       String    @default("AKTIF")
+  isActive          Boolean   @default(true)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  orangTuaRelation OrangTuaSiswa[]
+  pelanggaran      Pelanggaran[]
+  prestasi         Prestasi[]
+  ekskul           EkskulAnggota[]
+  beasiswa         Beasiswa[]
+  absensiHarian    AbsensiHarianSiswa[]
+  absensiMapel     AbsensiPerMapelDetail[]
+  nilaiSiswa       Nilai[]
+  bkKonseling      BkKonseling[]
+  bkKasus          BkKasus[]
+  prakerinSiswa    PrakerinSiswa[]
+  uksKunjungan     UksKunjungan[]
+  perpusPinjam     PerpusPeminjaman[]
+  marketplaceToko  MarketplaceToko[]
+
+  @@unique([tenantId, nis])
+  @@index([tenantId, isActive])
+  @@index([rombelId])
+  @@map("siswa")
+}
+
+model OrangTua {
+  id          String   @id @default(uuid())
+  tenantId    String
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id])
+  nama        String
+  hubungan    String?
+  nik         String?
+  telepon     String?
+  email       String?
+  pekerjaan   String?
+  penghasilan String?
+  alamat      String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  siswaRelation OrangTuaSiswa[]
+
+  @@map("orang_tua")
+}
+
+model OrangTuaSiswa {
+  id         String   @id @default(uuid())
+  orangTuaId String
+  orangTua   OrangTua @relation(fields: [orangTuaId], references: [id])
+  siswaId    String
+  siswa      Siswa    @relation(fields: [siswaId], references: [id])
+  hubungan   String
+
+  @@unique([orangTuaId, siswaId])
+  @@map("orang_tua_siswa")
+}
+
+model Rombel {
+  id                String           @id @default(uuid())
+  tenantId          String
+  nama              String
+  tingkat           Int
+  programKeahlianId String?
+  programKeahlian   ProgramKeahlian? @relation(fields: [programKeahlianId], references: [id])
+  tahunAjaranId     String
+  tahunAjaran       TahunAjaran      @relation(fields: [tahunAjaranId], references: [id])
+  waliKelasId       String?
+  waliKelas         Gtk?             @relation(fields: [waliKelasId], references: [id])
+  kapasitas         Int?             @default(36)
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+
+  siswa           Siswa[]
+  jadwalPelajaran JadwalPelajaran[]
+  bebanMengajar   BebanMengajar[]
+  absensiPerMapel AbsensiPerMapel[]
+
+  @@unique([tenantId, nama, tahunAjaranId])
+  @@index([tenantId, tingkat])
+  @@index([tahunAjaranId])
+  @@map("rombel")
+}
+
+model Pelanggaran {
+  id        String   @id @default(uuid())
+  tenantId  String
+  siswaId   String
+  siswa     Siswa    @relation(fields: [siswaId], references: [id])
+  tanggal   DateTime
+  jenis     String
+  kategori  String?
+  deskripsi String?
+  poin      Int      @default(0)
+  tindakan  String?
+  pencatat  String?
+  bukti     String?
+  status    String   @default("AKTIF")
+  createdAt DateTime @default(now())
+
+  @@index([tenantId, createdAt])
+  @@index([siswaId])
+  @@map("pelanggaran")
+}
+
+model Prestasi {
+  id            String   @id @default(uuid())
+  tenantId      String
+  siswaId       String
+  siswa         Siswa    @relation(fields: [siswaId], references: [id])
+  tanggal       DateTime
+  nama          String
+  jenis         String?
+  tingkat       String?
+  peringkat     String?
+  penyelenggara String?
+  sertifikat    String?
+  createdAt     DateTime @default(now())
+
+  @@index([tenantId, createdAt])
+  @@index([siswaId])
+  @@map("prestasi")
+}
+
+model Ekstrakurikuler {
+  id        String   @id @default(uuid())
+  tenantId  String
+  nama      String
+  pembina   String?
+  jadwal    String?
+  deskripsi String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  anggota EkskulAnggota[]
+
+  @@map("ekstrakurikuler")
+}
+
+model EkskulAnggota {
+  id          String          @id @default(uuid())
+  ekskulId    String
+  ekskul      Ekstrakurikuler @relation(fields: [ekskulId], references: [id])
+  siswaId     String
+  siswa       Siswa           @relation(fields: [siswaId], references: [id])
+  jabatan     String?
+  tahunAjaran String?
+  createdAt   DateTime        @default(now())
+
+  @@unique([ekskulId, siswaId])
+  @@map("ekskul_anggota")
+}
+
+model Beasiswa {
+  id             String    @id @default(uuid())
+  tenantId       String
+  siswaId        String
+  siswa          Siswa     @relation(fields: [siswaId], references: [id])
+  nama           String
+  sumber         String?
+  nominal        Float?
+  tanggalMulai   DateTime?
+  tanggalSelesai DateTime?
+  status         String    @default("AKTIF")
+  createdAt      DateTime  @default(now())
+
+  @@map("beasiswa")
+}
+
+// ============================================================
+// E. AKADEMIK
+// ============================================================
+
+model MataPelajaran {
+  id           String   @id @default(uuid())
+  tenantId     String
+  kode         String
+  nama         String
+  kelompok     String?
+  jamPerMinggu Int?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  bebanMengajar BebanMengajar[]
+  jadwal        JadwalPelajaran[]
+  bankSoal      BankSoal[]
+  materi        LmsMateri[]
+  tugas         LmsTugas[]
+  forum         LmsForum[]
+  nilai         Nilai[]
+
+  @@unique([tenantId, kode])
+  @@map("mata_pelajaran")
+}
+
+model JadwalPelajaran {
+  id          String        @id @default(uuid())
+  tenantId    String
+  tahunAjaran String?
+  hari        String
+  jamKe       Int
+  jamMulai    String
+  jamSelesai  String
+  mapelId     String
+  mapel       MataPelajaran @relation(fields: [mapelId], references: [id])
+  guruId      String
+  guru        Gtk           @relation(fields: [guruId], references: [id])
+  rombelId    String
+  rombel      Rombel        @relation(fields: [rombelId], references: [id])
+  ruangan     String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([tenantId, hari])
+  @@index([rombelId])
+  @@map("jadwal_pelajaran")
+}
+
+model KalenderPendidikan {
+  id          String   @id @default(uuid())
+  tenantId    String
+  tahunAjaran String?
+  tanggal     DateTime
+  keterangan  String
+  jenis       String
+  isLibur     Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@map("kalender_pendidikan")
+}
+
+model Nilai {
+  id          String        @id @default(uuid())
+  tenantId    String
+  siswaId     String
+  siswa       Siswa         @relation(fields: [siswaId], references: [id])
+  mapelId     String
+  mapel       MataPelajaran @relation(fields: [mapelId], references: [id])
+  tahunAjaran String
+  semester    Int
+  jenis       String
+  nilaiAngka  Float?
+  nilaiHuruf  String?
+  deskripsi   String?
+  penilaiId   String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@map("nilai")
+  @@index([tenantId, siswaId, tahunAjaran, semester])
+}
+
+model Rapor {
+  id               String   @id @default(uuid())
+  tenantId         String
+  siswaId          String
+  tahunAjaran      String
+  semester         Int
+  nilaiRataRata    Float?
+  totalHadir       Int?
+  totalSakit       Int?
+  totalIzin        Int?
+  totalAlpa        Int?
+  catatanWaliKelas String?
+  catatanKepsek    String?
+  statusNaik       String?
+  filePdf          String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@unique([tenantId, siswaId, tahunAjaran, semester])
+  @@map("rapor")
+}
+
+// ============================================================
+// F. LMS & CBT
+// ============================================================
+
+model LmsMateri {
+  id          String        @id @default(uuid())
+  tenantId    String
+  mapelId     String
+  mapel       MataPelajaran @relation(fields: [mapelId], references: [id])
+  judul       String
+  bab         String?
+  subBab      String?
+  konten      String?
+  fileUrl     String?
+  tipeFile    String?
+  urutan      Int           @default(0)
+  isPublished Boolean       @default(false)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  progress LmsProgress[]
+
+  @@map("lms_materi")
+}
+
+model LmsProgress {
+  id          String    @id @default(uuid())
+  materiId    String
+  materi      LmsMateri @relation(fields: [materiId], references: [id])
+  siswaId     String
+  isCompleted Boolean   @default(false)
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@unique([materiId, siswaId])
+  @@map("lms_progress")
+}
+
+model LmsTugas {
+  id        String        @id @default(uuid())
+  tenantId  String
+  mapelId   String
+  mapel     MataPelajaran @relation(fields: [mapelId], references: [id])
+  judul     String
+  deskripsi String?
+  fileUrl   String?
+  deadline  DateTime?
+  nilaiMax  Float?        @default(100)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  submissions LmsTugasSubmission[]
+
+  @@map("lms_tugas")
+}
+
+model LmsTugasSubmission {
+  id          String    @id @default(uuid())
+  tugasId     String
+  tugas       LmsTugas  @relation(fields: [tugasId], references: [id])
+  siswaId     String
+  fileUrl     String?
+  jawaban     String?
+  nilai       Float?
+  komentar    String?
+  dinilaiOleh String?
+  dinilaiAt   DateTime?
+  submittedAt DateTime  @default(now())
+
+  @@unique([tugasId, siswaId])
+  @@map("lms_tugas_submission")
+}
+
+model LmsForum {
+  id        String        @id @default(uuid())
+  tenantId  String
+  mapelId   String
+  mapel     MataPelajaran @relation(fields: [mapelId], references: [id])
+  judul     String
+  konten    String?
+  authorId  String
+  isPinned  Boolean       @default(false)
+  createdAt DateTime      @default(now())
+
+  replies LmsForumReply[]
+
+  @@map("lms_forum")
+}
+
+model LmsForumReply {
+  id        String   @id @default(uuid())
+  forumId   String
+  forum     LmsForum @relation(fields: [forumId], references: [id])
+  authorId  String
+  konten    String
+  createdAt DateTime @default(now())
+
+  @@map("lms_forum_reply")
+}
+
+model BankSoal {
+  id           String        @id @default(uuid())
+  tenantId     String
+  mapelId      String
+  mapel        MataPelajaran @relation(fields: [mapelId], references: [id])
+  pertanyaan   String
+  tipeSoal     String
+  opsiA        String?
+  opsiB        String?
+  opsiC        String?
+  opsiD        String?
+  opsiE        String?
+  jawabanBenar String?
+  bobot        Float?        @default(1)
+  tingkat      String?
+  pembahasan   String?
+  kd           String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  ujianSoal UjianSoal[]
+
+  @@map("bank_soal")
+}
+
+model Ujian {
+  id             String   @id @default(uuid())
+  tenantId       String
+  judul          String
+  jenis          String
+  mapelId        String?
+  tanggalMulai   DateTime
+  tanggalSelesai DateTime
+  durasi         Int
+  acakSoal       Boolean  @default(true)
+  acakOpsi       Boolean  @default(true)
+  tampilNilai    Boolean  @default(true)
+  nilaiMinimum   Float?
+  targetRombel   String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  soal  UjianSoal[]
+  hasil UjianHasil[]
+
+  @@map("ujian")
+}
+
+model UjianSoal {
+  id         String   @id @default(uuid())
+  ujianId    String
+  ujian      Ujian    @relation(fields: [ujianId], references: [id])
+  bankSoalId String
+  bankSoal   BankSoal @relation(fields: [bankSoalId], references: [id])
+  urutan     Int
+
+  @@map("ujian_soal")
+}
+
+model UjianHasil {
+  id         String    @id @default(uuid())
+  ujianId    String
+  ujian      Ujian     @relation(fields: [ujianId], references: [id])
+  siswaId    String
+  jawaban    String?
+  nilaiTotal Float?
+  benar      Int?
+  salah      Int?
+  kosong     Int?
+  mulaiAt    DateTime?
+  selesaiAt  DateTime?
+  status     String    @default("BELUM")
+  createdAt  DateTime  @default(now())
+
+  @@unique([ujianId, siswaId])
+  @@map("ujian_hasil")
+  @@index([ujianId, siswaId])
+}
+
+// ============================================================
+// G. ABSENSI GPS TERPADU
+// ============================================================
+
+model AbsensiHarianSiswa {
+  id               String    @id @default(uuid())
+  tenantId         String
+  siswaId          String?
+  userId           String
+  user             User      @relation(fields: [userId], references: [id])
+  tanggal          DateTime  @db.Date
+  status           String    @default("ALPA")
+  jamMasuk         DateTime?
+  latMasuk         Float?
+  lonMasuk         Float?
+  fotoMasuk        String?
+  jarakMasuk       Float?
+  metodeAbsenMasuk String?
+  jamPulang        DateTime?
+  latPulang        Float?
+  lonPulang        Float?
+  fotoPulang       String?
+  jarakPulang      Float?
+  metodePulang     String?
+  keterangan       String?
+  buktiIzin        String?
+  validasiOleh     String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  siswa            Siswa?    @relation(fields: [siswaId], references: [id])
+
+  @@unique([tenantId, userId, tanggal])
+  @@map("absensi_harian_siswa")
+  @@index([tenantId, tanggal])
+  @@index([tenantId, siswaId, tanggal])
+}
+
+model AbsensiHarianGtk {
+  id               String    @id @default(uuid())
+  tenantId         String
+  userId           String
+  user             User      @relation(fields: [userId], references: [id])
+  tanggal          DateTime  @db.Date
+  status           String    @default("ALPA")
+  jamMasuk         DateTime?
+  latMasuk         Float?
+  lonMasuk         Float?
+  fotoMasuk        String?
+  jarakMasuk       Float?
+  metodeAbsenMasuk String?
+  jamPulang        DateTime?
+  latPulang        Float?
+  lonPulang        Float?
+  fotoPulang       String?
+  jarakPulang      Float?
+  metodePulang     String?
+  keterangan       String?
+  buktiIzin        String?
+  jenisCuti        String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@unique([tenantId, userId, tanggal])
+  @@map("absensi_harian_gtk")
+  @@index([tenantId, tanggal])
+}
+
+model AbsensiPerMapel {
+  id        String   @id @default(uuid())
+  tenantId  String
+  guruId    String
+  guru      Gtk      @relation(fields: [guruId], references: [id])
+  rombelId  String
+  rombel    Rombel   @relation(fields: [rombelId], references: [id])
+  mapelId   String?
+  tanggal   DateTime @db.Date
+  jamKe     Int
+  materi    String?
+  catatan   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  detail AbsensiPerMapelDetail[]
+
+  @@index([tenantId, tanggal])
+  @@index([rombelId, mapelId])
+  @@map("absensi_per_mapel")
+}
+
+model AbsensiPerMapelDetail {
+  id             String          @id @default(uuid())
+  absensiMapelId String
+  absensiMapel   AbsensiPerMapel @relation(fields: [absensiMapelId], references: [id])
+  siswaId        String
+  siswa          Siswa           @relation(fields: [siswaId], references: [id])
+  status         String          @default("HADIR")
+  catatan        String?
+
+  @@unique([absensiMapelId, siswaId])
+  @@map("absensi_per_mapel_detail")
+}
+
+model PengajuanIzin {
+  id             String    @id @default(uuid())
+  tenantId       String
+  userId         String
+  tipe           String
+  tanggalMulai   DateTime  @db.Date
+  tanggalSelesai DateTime  @db.Date
+  jenis          String
+  alasan         String?
+  bukti          String?
+  status         String    @default("PENDING")
+  approvedBy     String?
+  approvedAt     DateTime?
+  catatan        String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@map("pengajuan_izin")
+}
+
+// ============================================================
+// H. RFID/NFC
+// ============================================================
+
+model RfidCard {
+  id           String    @id @default(uuid())
+  tenantId     String
+  uid          String
+  userId       String
+  user         User      @relation(fields: [userId], references: [id])
+  tipe         String
+  status       String    @default("ACTIVE")
+  tanggalCetak DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  events RfidEvent[]
+
+  @@unique([tenantId, uid])
+  @@map("rfid_cards")
+}
+
+model RfidReader {
+  id        String   @id @default(uuid())
+  tenantId  String
+  nama      String
+  lokasi    String
+  ipAddress String?
+  tipe      String?
+  status    String   @default("ACTIVE")
+  createdAt DateTime @default(now())
+
+  events RfidEvent[]
+
+  @@map("rfid_readers")
+}
+
+model RfidEvent {
+  id        String      @id @default(uuid())
+  tenantId  String
+  cardId    String
+  card      RfidCard    @relation(fields: [cardId], references: [id])
+  readerId  String?
+  reader    RfidReader? @relation(fields: [readerId], references: [id])
+  eventType String
+  timestamp DateTime    @default(now())
+  metadata  String?
+
+  @@map("rfid_events")
+}
+
+// ============================================================
+// I. BK
+// ============================================================
+
+model BkKonseling {
+  id           String   @id @default(uuid())
+  tenantId     String
+  siswaId      String
+  siswa        Siswa    @relation(fields: [siswaId], references: [id])
+  konselorId   String
+  jenis        String
+  bidang       String?
+  tanggal      DateTime
+  masalah      String?
+  tujuan       String?
+  pendekatan   String?
+  proses       String?
+  hasil        String?
+  tindakLanjut String?
+  isRahasia    Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([tenantId, tanggal])
+  @@index([siswaId])
+  @@map("bk_konseling")
+}
+
+model BkKasus {
+  id            String   @id @default(uuid())
+  tenantId      String
+  siswaId       String
+  siswa         Siswa    @relation(fields: [siswaId], references: [id])
+  konselorId    String
+  tanggal       DateTime
+  kategori      String?
+  deskripsi     String?
+  tingkatResiko String?
+  penanganan    String?
+  homeVisit     Boolean  @default(false)
+  panggilanOrtu Boolean  @default(false)
+  rujukan       String?
+  status        String   @default("BERJALAN")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("bk_kasus")
+}
+
+model BkAsesmen {
+  id          String   @id @default(uuid())
+  tenantId    String
+  siswaId     String
+  jenis       String
+  tanggal     DateTime
+  hasil       String?
+  rekomendasi String?
+  createdAt   DateTime @default(now())
+
+  @@map("bk_asesmen")
+}
+
+model BkProgramKerja {
+  id          String   @id @default(uuid())
+  tenantId    String
+  tahunAjaran String
+  layanan     String
+  kegiatan    String
+  sasaran     String?
+  target      String?
+  pelaksanaan String?
+  hasil       String?
+  evaluasi    String?
+  status      String   @default("RENCANA")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("bk_program_kerja")
+}
+
+// ============================================================
+// J. KEUANGAN
+// ============================================================
+
+model Anggaran {
+  id             String   @id @default(uuid())
+  tenantId       String
+  tahunAjaran    String
+  jenis          String
+  sumberDana     String?
+  totalAnggaran  Float    @default(0)
+  totalRealisasi Float    @default(0)
+  status         String   @default("DRAFT")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  items AnggaranItem[]
+
+  @@map("anggaran")
+}
+
+model AnggaranItem {
+  id              String   @id @default(uuid())
+  anggaranId      String
+  anggaran        Anggaran @relation(fields: [anggaranId], references: [id])
+  kodeRekening    String?
+  uraian          String
+  program         String?
+  kegiatan        String?
+  volume          Int?
+  satuan          String?
+  hargaSatuan     Float?
+  jumlahAnggaran  Float    @default(0)
+  jumlahRealisasi Float    @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@map("anggaran_item")
+}
+
+model Transaksi {
+  id               String   @id @default(uuid())
+  tenantId         String
+  tanggal          DateTime
+  jenis            String
+  kategori         String?
+  uraian           String
+  jumlah           Float
+  sumberDana       String?
+  nomorBukti       String?
+  fileBukti        String?
+  ppn              Float?   @default(0)
+  pph              Float?   @default(0)
+  anggaranItemId   String?
+  status           String   @default("DRAFT")
+  dibuatOleh       String?
+  diverifikasiOleh String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@map("transaksi")
+  @@index([tenantId, tanggal])
+}
+
+model KasBank {
+  id            String   @id @default(uuid())
+  tenantId      String
+  nama          String
+  jenis         String
+  nomorRekening String?
+  atasNama      String?
+  saldo         Float    @default(0)
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  mutasi KasBankMutasi[]
+
+  @@map("kas_bank")
+}
+
+model KasBankMutasi {
+  id          String   @id @default(uuid())
+  kasBankId   String
+  kasBank     KasBank  @relation(fields: [kasBankId], references: [id])
+  tanggal     DateTime
+  jenis       String
+  uraian      String
+  jumlah      Float
+  saldoAkhir  Float
+  transaksiId String?
+  createdAt   DateTime @default(now())
+
+  @@map("kas_bank_mutasi")
+}
+
+model PembayaranSpp {
+  id           String    @id @default(uuid())
+  tenantId     String
+  siswaId      String
+  bulan        Int
+  tahun        Int
+  nominal      Float
+  tanggalBayar DateTime?
+  status       String    @default("BELUM")
+  metode       String?
+  bukti        String?
+  petugasId    String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@unique([tenantId, siswaId, bulan, tahun])
+  @@map("pembayaran_spp")
+  @@index([tenantId, siswaId, tahun])
+}
+
+// ============================================================
+// K. TATA USAHA / SURAT & DOKUMEN
+// ============================================================
+
+model Surat {
+  id         String   @id @default(uuid())
+  tenantId   String
+  nomorSurat String?
+  tanggal    DateTime
+  jenis      String
+  kategori   String?
+  perihal    String
+  dari       String?
+  tujuan     String?
+  isi        String?
+  lampiran   String?
+  status     String   @default("DRAFT")
+  sifat      String?
+  dibuatOleh String
+  pembuat    User     @relation("suratPembuat", fields: [dibuatOleh], references: [id])
+  templateId String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  disposisi Disposisi[]
+
+  @@map("surat")
+}
+
+model Disposisi {
+  id         String    @id @default(uuid())
+  suratId    String
+  surat      Surat     @relation(fields: [suratId], references: [id])
+  dari       String
+  kepada     String
+  instruksi  String?
+  catatan    String?
+  batasWaktu DateTime?
+  status     String    @default("BELUM")
+  selesaiAt  DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@map("disposisi")
+}
+
+model TemplateSurat {
+  id        String   @id @default(uuid())
+  tenantId  String
+  nama      String
+  kategori  String
+  konten    String
+  isDefault Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("template_surat")
+}
+
+model ArsipDigital {
+  id          String   @id @default(uuid())
+  tenantId    String
+  nama        String
+  kategori    String?
+  fileUrl     String
+  fileType    String?
+  ukuranBytes Int?
+  deskripsi   String?
+  uploadOleh  String?
+  createdAt   DateTime @default(now())
+
+  @@map("arsip_digital")
+}
+
+model Rapat {
+  id           String   @id @default(uuid())
+  tenantId     String
+  judul        String
+  tanggal      DateTime
+  waktu        String?
+  tempat       String?
+  agendaItems  String?
+  undangan     String?
+  daftarHadir  String?
+  notulen      String?
+  keputusan    String?
+  tindakLanjut String?
+  fileLampiran String?
+  status       String   @default("DIJADWALKAN")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("rapat")
+}
+
+model NomorSuratConfig {
+  id              String  @id @default(uuid())
+  tenantId        String
+  kategori        String
+  prefix          String
+  counterTerakhir Int     @default(0)
+  format          String?
+  tahun           Int
+
+  @@unique([tenantId, kategori, tahun])
+  @@map("nomor_surat_config")
+}
+
+// ============================================================
+// L. SARPRAS
+// ============================================================
+
+model Ruangan {
+  id        String   @id @default(uuid())
+  tenantId  String
+  kode      String
+  nama      String
+  jenis     String
+  lantai    Int?
+  luas      Float?
+  kapasitas Int?
+  kondisi   String?
+  foto      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  inventaris Inventaris[]
+
+  @@unique([tenantId, kode])
+  @@map("ruangan")
+}
+
+model Inventaris {
+  id              String   @id @default(uuid())
+  tenantId        String
+  kodeBarang      String?
+  namaBarang      String
+  kategori        String?
+  merk            String?
+  tahunPengadaan  Int?
+  hargaPerolehan  Float?
+  jumlah          Int      @default(1)
+  satuan          String?
+  ruanganId       String?
+  ruangan         Ruangan? @relation(fields: [ruanganId], references: [id])
+  kondisi         String   @default("BAIK")
+  penanggungJawab String?
+  qrCode          String?
+  foto            String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  pemeliharaan   Pemeliharaan[]
+  pengadaanItems PengadaanItem[]
+
+  @@map("inventaris")
+}
+
+model Pemeliharaan {
+  id           String     @id @default(uuid())
+  tenantId     String
+  inventarisId String
+  inventaris   Inventaris @relation(fields: [inventarisId], references: [id])
+  tanggal      DateTime
+  jenis        String
+  deskripsi    String?
+  biaya        Float?
+  pelaksana    String?
+  hasil        String?
+  fotoBefore   String?
+  fotoAfter    String?
+  createdAt    DateTime   @default(now())
+
+  @@map("pemeliharaan")
+}
+
+model Pengadaan {
+  id             String   @id @default(uuid())
+  tenantId       String
+  nomorPengadaan String?
+  tanggal        DateTime
+  sumberDana     String?
+  totalBiaya     Float    @default(0)
+  status         String   @default("DRAFT")
+  diajukanOleh   String?
+  disetujuiOleh  String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  items PengadaanItem[]
+
+  @@map("pengadaan")
+}
+
+model PengadaanItem {
+  id           String      @id @default(uuid())
+  pengadaanId  String
+  pengadaan    Pengadaan   @relation(fields: [pengadaanId], references: [id])
+  inventarisId String?
+  inventaris   Inventaris? @relation(fields: [inventarisId], references: [id])
+  namaBarang   String
+  jumlah       Int
+  satuan       String?
+  hargaSatuan  Float?
+  total        Float?
+  createdAt    DateTime    @default(now())
+
+  @@map("pengadaan_item")
+}
+
+// ============================================================
+// M. BENGKEL TSM
+// ============================================================
+
+model BengkelMotor {
+  id        String   @id @default(uuid())
+  tenantId  String
+  noPolisi  String?
+  merk      String?
+  tipe      String?
+  tahun     Int?
+  noRangka  String?
+  noMesin   String?
+  warna     String?
+  pemilik   String?
+  kondisi   String?
+  foto      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  servis BengkelServis[]
+
+  @@map("bengkel_motor")
+}
+
+model BengkelServis {
+  id             String       @id @default(uuid())
+  tenantId       String
+  motorId        String
+  motor          BengkelMotor @relation(fields: [motorId], references: [id])
+  tanggal        DateTime
+  jenis          String
+  keluhan        String?
+  diagnosis      String?
+  tindakan       String?
+  spareParts     String?
+  biayaJasa      Float?
+  biayaSparepart Float?
+  totalBiaya     Float?
+  siswaIds       String?
+  guruPembimbing String?
+  status         String       @default("BARU")
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@map("bengkel_servis")
+}
+
+model BengkelAlatBahan {
+  id          String   @id @default(uuid())
+  tenantId    String
+  nama        String
+  kategori    String
+  jenis       String?
+  stok        Int      @default(0)
+  stokMinimum Int      @default(5)
+  satuan      String?
+  kondisi     String?
+  lokasi      String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("bengkel_alat_bahan")
+}
+
+model BengkelK3 {
+  id        String   @id @default(uuid())
+  tenantId  String
+  tanggal   DateTime
+  jenis     String
+  lokasi    String?
+  deskripsi String?
+  korban    String?
+  tindakan  String?
+  pencatat  String?
+  foto      String?
+  createdAt DateTime @default(now())
+
+  @@map("bengkel_k3")
+}
+
+model BengkelPraktikum {
+  id             String   @id @default(uuid())
+  tenantId       String
+  tanggal        DateTime
+  judul          String
+  kompetensi     String?
+  rombelId       String?
+  guruId         String?
+  alatDigunakan  String?
+  bahanDigunakan String?
+  hasilPenilaian String?
+  catatan        String?
+  createdAt      DateTime @default(now())
+
+  @@map("bengkel_praktikum")
+}
+
+// ============================================================
+// N. PERPUSTAKAAN
+// ============================================================
+
+model PerpusBuku {
+  id             String   @id @default(uuid())
+  tenantId       String
+  isbn           String?
+  judul          String
+  pengarang      String?
+  penerbit       String?
+  tahunTerbit    Int?
+  kategori       String?
+  subKategori    String?
+  rak            String?
+  jumlahTotal    Int      @default(1)
+  jumlahTersedia Int      @default(1)
+  rfidTag        String?
+  cover          String?
+  deskripsi      String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  peminjaman PerpusPeminjaman[]
+
+  @@map("perpus_buku")
+}
+
+model PerpusPeminjaman {
+  id                  String     @id @default(uuid())
+  tenantId            String
+  bukuId              String
+  buku                PerpusBuku @relation(fields: [bukuId], references: [id])
+  siswaId             String?
+  siswa               Siswa?     @relation(fields: [siswaId], references: [id])
+  peminjamNama        String?
+  tanggalPinjam       DateTime
+  tanggalKembali      DateTime?
+  tanggalHarusKembali DateTime
+  denda               Float      @default(0)
+  dendaDibayar        Boolean    @default(false)
+  status              String     @default("DIPINJAM")
+  petugasId           String?
+  createdAt           DateTime   @default(now())
+  updatedAt           DateTime   @updatedAt
+
+  @@map("perpus_peminjaman")
+}
+
+model PerpusAnggota {
+  id           String   @id @default(uuid())
+  tenantId     String
+  userId       String?
+  nama         String
+  jenis        String
+  nomorAnggota String?
+  rfidCard     String?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  @@map("perpus_anggota")
+}
+
+model PerpusKunjungan {
+  id            String   @id @default(uuid())
+  tenantId      String
+  pengunjungId  String?
+  nama          String?
+  jenis         String?
+  tanggal       DateTime @default(now())
+  tujuan        String?
+  metodeCheckin String?
+
+  @@map("perpus_kunjungan")
+}
+
+model PerpusLiterasi {
+  id        String    @id @default(uuid())
+  tenantId  String
+  judul     String
+  jenis     String?
+  tanggal   DateTime?
+  deskripsi String?
+  peserta   String?
+  hasil     String?
+  createdAt DateTime  @default(now())
+
+  @@map("perpus_literasi")
+}
+
+// ============================================================
+// O. LAB IPAS & KOMPUTER
+// ============================================================
+
+model LabAlatBahan {
+  id               String    @id @default(uuid())
+  tenantId         String
+  labJenis         String
+  nama             String
+  kategori         String
+  merk             String?
+  stok             Int       @default(0)
+  stokMinimum      Int       @default(2)
+  satuan           String?
+  kondisi          String?
+  lokasi           String?
+  tanggalKalibrasi DateTime?
+  foto             String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@map("lab_alat_bahan")
+}
+
+model LabPraktikum {
+  id             String   @id @default(uuid())
+  tenantId       String
+  labJenis       String
+  tanggal        DateTime
+  judul          String
+  kompetensi     String?
+  rombelId       String?
+  guruId         String?
+  alatDigunakan  String?
+  bahanDigunakan String?
+  prosedur       String?
+  hasil          String?
+  kesimpulan     String?
+  catatan        String?
+  foto           String?
+  createdAt      DateTime @default(now())
+
+  @@map("lab_praktikum")
+}
+
+model LabProyek {
+  id             String    @id @default(uuid())
+  tenantId       String
+  labJenis       String
+  judul          String
+  deskripsi      String?
+  siswaIds       String?
+  guruId         String?
+  tanggalMulai   DateTime?
+  tanggalSelesai DateTime?
+  status         String    @default("RENCANA")
+  hasilProduk    String?
+  dokumentasi    String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@map("lab_proyek")
+}
+
+model LabJadwalPenggunaan {
+  id        String   @id @default(uuid())
+  tenantId  String
+  labJenis  String
+  hari      String
+  jamKe     Int
+  rombelId  String?
+  guruId    String?
+  kegiatan  String?
+  createdAt DateTime @default(now())
+
+  @@map("lab_jadwal_penggunaan")
+}
+
+// ============================================================
+// P. MARKETPLACE
+// ============================================================
+
+model MarketplaceKategori {
+  id        String   @id @default(uuid())
+  tenantId  String
+  nama      String
+  icon      String?
+  deskripsi String?
+  urutan    Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  produk MarketplaceProduk[]
+
+  @@map("marketplace_kategori")
+}
+
+model MarketplaceToko {
+  id             String   @id @default(uuid())
+  tenantId       String
+  pemilikId      String
+  pemilik        User     @relation(fields: [pemilikId], references: [id])
+  siswaId        String?
+  siswa          Siswa?   @relation(fields: [siswaId], references: [id])
+  nama           String
+  deskripsi      String?
+  logo           String?
+  banner         String?
+  rating         Float?   @default(0)
+  totalPenjualan Int      @default(0)
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  produk MarketplaceProduk[]
+
+  @@map("marketplace_toko")
+}
+
+model MarketplaceProduk {
+  id           String               @id @default(uuid())
+  tenantId     String
+  tokoId       String
+  toko         MarketplaceToko      @relation(fields: [tokoId], references: [id])
+  kategoriId   String?
+  kategori     MarketplaceKategori? @relation(fields: [kategoriId], references: [id])
+  nama         String
+  deskripsi    String?
+  harga        Float
+  stok         Int                  @default(0)
+  satuan       String?
+  tipe         String               @default("PRODUK")
+  status       String               @default("PENDING")
+  moderasiNote String?
+  moderasiOleh String?
+  createdAt    DateTime             @default(now())
+  updatedAt    DateTime             @updatedAt
+
+  foto       MarketplaceProdukFoto[]
+  orderItems MarketplaceOrderItem[]
+  reviews    MarketplaceReview[]
+
+  @@map("marketplace_produk")
+}
+
+model MarketplaceProdukFoto {
+  id       String            @id @default(uuid())
+  produkId String
+  produk   MarketplaceProduk @relation(fields: [produkId], references: [id])
+  url      String
+  urutan   Int               @default(0)
+
+  @@map("marketplace_produk_foto")
+}
+
+model MarketplaceOrder {
+  id          String   @id @default(uuid())
+  tenantId    String
+  nomorOrder  String?
+  pembeliId   String
+  pembeli     User     @relation("orderBuyer", fields: [pembeliId], references: [id])
+  totalHarga  Float
+  metodeBayar String?
+  statusBayar String   @default("PENDING")
+  statusOrder String   @default("BARU")
+  catatan     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  items      MarketplaceOrderItem[]
+  pembayaran MarketplacePembayaran?
+
+  @@map("marketplace_order")
+}
+
+model MarketplaceOrderItem {
+  id          String            @id @default(uuid())
+  orderId     String
+  order       MarketplaceOrder  @relation(fields: [orderId], references: [id])
+  produkId    String
+  produk      MarketplaceProduk @relation(fields: [produkId], references: [id])
+  jumlah      Int
+  hargaSatuan Float
+  subtotal    Float
+  createdAt   DateTime          @default(now())
+
+  @@map("marketplace_order_item")
+}
+
+model MarketplacePembayaran {
+  id             String           @id @default(uuid())
+  orderId        String           @unique
+  order          MarketplaceOrder @relation(fields: [orderId], references: [id])
+  metode         String
+  jumlah         Float
+  bukti          String?
+  verifikasiOleh String?
+  status         String           @default("PENDING")
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  @@map("marketplace_pembayaran")
+}
+
+model MarketplaceReview {
+  id         String            @id @default(uuid())
+  produkId   String
+  produk     MarketplaceProduk @relation(fields: [produkId], references: [id])
+  reviewerId String
+  rating     Int
+  komentar   String?
+  createdAt  DateTime          @default(now())
+
+  @@map("marketplace_review")
+}
+
+model MarketplaceSaldo {
+  id              String   @id @default(uuid())
+  tenantId        String
+  tokoId          String   @unique
+  saldo           Float    @default(0)
+  totalPendapatan Float    @default(0)
+  totalPenarikan  Float    @default(0)
+  updatedAt       DateTime @updatedAt
+
+  penarikan MarketplacePenarikan[]
+
+  @@map("marketplace_saldo")
+}
+
+model MarketplacePenarikan {
+  id         String           @id @default(uuid())
+  saldoId    String
+  saldo      MarketplaceSaldo @relation(fields: [saldoId], references: [id])
+  jumlah     Float
+  metode     String
+  status     String           @default("PENDING")
+  approvedBy String?
+  catatan    String?
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @updatedAt
+
+  @@map("marketplace_penarikan")
+}
+
+model MarketplaceChat {
+  id         String   @id @default(uuid())
+  tenantId   String
+  senderId   String
+  receiverId String
+  produkId   String?
+  pesan      String
+  isRead     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  @@map("marketplace_chat")
+}
+
+// ============================================================
+// Q. E-WALLET & KANTIN
+// ============================================================
+
+model EwalletAkun {
+  id          String   @id @default(uuid())
+  tenantId    String
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id])
+  saldo       Float    @default(0)
+  limitHarian Float?
+  pin         String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  topup     EwalletTopup[]
+  transaksi EwalletTransaksi[]
+
+  @@map("ewallet_akun")
+}
+
+model EwalletTopup {
+  id         String      @id @default(uuid())
+  akunId     String
+  akun       EwalletAkun @relation(fields: [akunId], references: [id])
+  jumlah     Float
+  metode     String
+  bukti      String?
+  status     String      @default("PENDING")
+  approvedBy String?
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  @@map("ewallet_topup")
+}
+
+model EwalletTransaksi {
+  id            String      @id @default(uuid())
+  akunId        String
+  akun          EwalletAkun @relation(fields: [akunId], references: [id])
+  jenis         String
+  jumlah        Float
+  saldoSebelum  Float
+  saldoSesudah  Float
+  referensi     String?
+  referensiTipe String?
+  keterangan    String?
+  createdAt     DateTime    @default(now())
+
+  @@map("ewallet_transaksi")
+  @@index([akunId, createdAt])
+}
+
+model Kantin {
+  id        String   @id @default(uuid())
+  tenantId  String
+  nama      String
+  pemilik   String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  menu  KantinMenu[]
+  order KantinOrder[]
+
+  @@map("kantin")
+}
+
+model KantinMenu {
+  id          String   @id @default(uuid())
+  kantinId    String
+  kantin      Kantin   @relation(fields: [kantinId], references: [id])
+  nama        String
+  kategori    String?
+  harga       Float
+  stok        Int      @default(0)
+  foto        String?
+  isAvailable Boolean  @default(true)
+  kalori      Int?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  orderItems KantinOrderItem[]
+
+  @@map("kantin_menu")
+}
+
+model KantinOrder {
+  id          String   @id @default(uuid())
+  tenantId    String
+  kantinId    String
+  kantin      Kantin   @relation(fields: [kantinId], references: [id])
+  pembeliId   String
+  totalHarga  Float
+  metodeBayar String
+  status      String   @default("BARU")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  items KantinOrderItem[]
+
+  @@map("kantin_order")
+}
+
+model KantinOrderItem {
+  id       String      @id @default(uuid())
+  orderId  String
+  order    KantinOrder @relation(fields: [orderId], references: [id])
+  menuId   String
+  menu     KantinMenu  @relation(fields: [menuId], references: [id])
+  jumlah   Int
+  subtotal Float
+
+  @@map("kantin_order_item")
+}
+
+model KantinStok {
+  id          String   @id @default(uuid())
+  tenantId    String
+  nama        String
+  kategori    String?
+  stok        Int      @default(0)
+  stokMinimum Int      @default(5)
+  satuan      String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("kantin_stok")
+}
+
+model KantinKebersihan {
+  id        String   @id @default(uuid())
+  tenantId  String
+  tanggal   DateTime @db.Date
+  area      String
+  status    String   @default("BELUM")
+  petugasId String?
+  foto      String?
+  catatan   String?
+  createdAt DateTime @default(now())
+
+  @@map("kantin_kebersihan")
+}
+
+// ============================================================
+// R. SATPAM
+// ============================================================
+
+model SatpamShift {
+  id         String   @id @default(uuid())
+  tenantId   String
+  petugasId  String
+  hari       String
+  jamMulai   String
+  jamSelesai String
+  area       String?
+  createdAt  DateTime @default(now())
+
+  @@map("satpam_shift")
+}
+
+model SatpamVisitor {
+  id            String    @id @default(uuid())
+  tenantId      String
+  nama          String
+  nik           String?
+  instansi      String?
+  keperluan     String?
+  bertemu       String?
+  bertemuUserId String?
+  foto          String?
+  kartuVisitor  String?
+  jamMasuk      DateTime
+  jamKeluar     DateTime?
+  petugasId     String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@map("satpam_visitor")
+}
+
+model SatpamIzinKeluar {
+  id            String    @id @default(uuid())
+  tenantId      String
+  siswaId       String
+  alasan        String?
+  disetujuiOleh String?
+  jamKeluar     DateTime?
+  jamKembali    DateTime?
+  scanOleh      String?
+  status        String    @default("PENDING")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@map("satpam_izin_keluar")
+}
+
+model SatpamPatroli {
+  id         String   @id @default(uuid())
+  tenantId   String
+  petugasId  String
+  tanggal    DateTime
+  pos        String?
+  temuan     String?
+  fotoTemuan String?
+  status     String   @default("BERJALAN")
+  createdAt  DateTime @default(now())
+
+  @@map("satpam_patroli")
+}
+
+model SatpamInsiden {
+  id        String   @id @default(uuid())
+  tenantId  String
+  tanggal   DateTime
+  jenis     String
+  lokasi    String?
+  deskripsi String?
+  korban    String?
+  saksi     String?
+  tindakan  String?
+  foto      String?
+  eskalasi  String?
+  pencatat  String?
+  status    String   @default("OPEN")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("satpam_insiden")
+}
+
+model SatpamCctv {
+  id        String   @id @default(uuid())
+  tenantId  String
+  nama      String
+  lokasi    String
+  ipAddress String?
+  status    String   @default("AKTIF")
+  createdAt DateTime @default(now())
+
+  @@map("satpam_cctv")
+}
+
+// ============================================================
+// S. UKS
+// ============================================================
+
+model UksDataKesehatan {
+  id              String   @id @default(uuid())
+  tenantId        String
+  siswaId         String   @unique
+  golonganDarah   String?
+  tinggi          Float?
+  berat           Float?
+  riwayatPenyakit String?
+  alergi          String?
+  alergiObat      String?
+  kondisiKhusus   String?
+  vaksinasi       String?
+  kontakDarurat   String?
+  teleponDarurat  String?
+  updatedAt       DateTime @updatedAt
+
+  @@map("uks_data_kesehatan")
+}
+
+model UksKunjungan {
+  id            String   @id @default(uuid())
+  tenantId      String
+  siswaId       String
+  siswa         Siswa    @relation(fields: [siswaId], references: [id])
+  tanggal       DateTime
+  keluhan       String?
+  suhu          Float?
+  tekananDarah  String?
+  pemeriksaan   String?
+  tindakan      String
+  obatDiberikan String?
+  rujukKe       String?
+  izinPulang    Boolean  @default(false)
+  notifOrtu     Boolean  @default(false)
+  petugasId     String?
+  catatan       String?
+  createdAt     DateTime @default(now())
+
+  @@map("uks_kunjungan")
+}
+
+model UksObat {
+  id          String    @id @default(uuid())
+  tenantId    String
+  nama        String
+  kategori    String?
+  stok        Int       @default(0)
+  stokMinimum Int       @default(5)
+  satuan      String?
+  kadaluarsa  DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@map("uks_obat")
+}
+
+model UksScreening {
+  id             String   @id @default(uuid())
+  tenantId       String
+  jenis          String
+  tanggal        DateTime
+  targetRombel   String?
+  hasilRingkasan String?
+  jumlahPeserta  Int?
+  temuanMasalah  Int?
+  tindakLanjut   String?
+  createdAt      DateTime @default(now())
+
+  @@map("uks_screening")
+}
+
+model UksRujukan {
+  id            String   @id @default(uuid())
+  tenantId      String
+  siswaId       String
+  tanggal       DateTime
+  tujuan        String
+  namaFasilitas String?
+  alasan        String?
+  hasilRujukan  String?
+  notifOrtu     Boolean  @default(false)
+  createdAt     DateTime @default(now())
+
+  @@map("uks_rujukan")
+}
+
+// ============================================================
+// T. TRANSPORTASI
+// ============================================================
+
+model TransportasiKendaraan {
+  id             String    @id @default(uuid())
+  tenantId       String
+  namaKendaraan  String
+  jenisKendaraan String
+  platNomor      String?
+  merk           String?
+  tahun          Int?
+  kapasitas      Int?
+  kondisi        String    @default("BAIK")
+  asuransi       String?
+  pajak          DateTime?
+  sopirId        String?
+  foto           String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  rute TransportasiRute[]
+  trip TransportasiTrip[]
+
+  @@map("transportasi_kendaraan")
+}
+
+model TransportasiSopir {
+  id        String   @id @default(uuid())
+  tenantId  String
+  userId    String?
+  nama      String
+  sim       String?
+  jenisSim  String?
+  telepon   String?
+  alamat    String?
+  foto      String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  @@map("transportasi_sopir")
+}
+
+model TransportasiRute {
+  id            String                 @id @default(uuid())
+  tenantId      String
+  nama          String
+  kendaraanId   String?
+  kendaraan     TransportasiKendaraan? @relation(fields: [kendaraanId], references: [id])
+  halte         String?
+  estimasiWaktu Int?
+  biayaBulanan  Float?
+  isActive      Boolean                @default(true)
+  createdAt     DateTime               @default(now())
+  updatedAt     DateTime               @updatedAt
+
+  siswa TransportasiSiswa[]
+
+  @@map("transportasi_rute")
+}
+
+model TransportasiSiswa {
+  id          String           @id @default(uuid())
+  tenantId    String
+  siswaId     String
+  ruteId      String
+  rute        TransportasiRute @relation(fields: [ruteId], references: [id])
+  halteNaik   String?
+  halteTurun  String?
+  tahunAjaran String?
+  isActive    Boolean          @default(true)
+  createdAt   DateTime         @default(now())
+
+  @@map("transportasi_siswa")
+}
+
+model TransportasiTrip {
+  id           String                @id @default(uuid())
+  tenantId     String
+  kendaraanId  String
+  kendaraan    TransportasiKendaraan @relation(fields: [kendaraanId], references: [id])
+  sopirId      String?
+  tanggal      DateTime              @db.Date
+  jenis        String
+  jamBerangkat DateTime?
+  jamTiba      DateTime?
+  gpsLog       String?
+  status       String                @default("BELUM")
+  catatan      String?
+  createdAt    DateTime              @default(now())
+
+  @@map("transportasi_trip")
+}
+
+model TransportasiMaintenance {
+  id          String   @id @default(uuid())
+  tenantId    String
+  kendaraanId String
+  tanggal     DateTime
+  jenis       String
+  deskripsi   String?
+  biaya       Float?
+  kmOdometer  Int?
+  createdAt   DateTime @default(now())
+
+  @@map("transportasi_maintenance")
+}
+
+// ============================================================
+// U. ALUMNI
+// ============================================================
+
+model Alumni {
+  id             String   @id @default(uuid())
+  tenantId       String
+  userId         String   @unique
+  user           User     @relation(fields: [userId], references: [id])
+  tahunLulus     Int
+  jurusan        String?
+  nisn           String?
+  telepon        String?
+  email          String?
+  alamat         String?
+  foto           String?
+  statusKarier   String?
+  namaPerusahaan String?
+  posisi         String?
+  namaKampus     String?
+  programStudi   String?
+  penghasilan    String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  tracerStudy AlumniTracerStudy[]
+
+  @@map("alumni")
+}
+
+model AlumniTracerStudy {
+  id          String   @id @default(uuid())
+  alumniId    String
+  alumni      Alumni   @relation(fields: [alumniId], references: [id])
+  tahunSurvey Int
+  status      String
+  detail      String?
+  createdAt   DateTime @default(now())
+
+  @@map("alumni_tracer_study")
+}
+
+model AlumniLowongan {
+  id            String    @id @default(uuid())
+  tenantId      String
+  dipostingOleh String?
+  perusahaan    String
+  posisi        String
+  deskripsi     String?
+  syarat        String?
+  lokasi        String?
+  gaji          String?
+  kontakEmail   String?
+  deadline      DateTime?
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+
+  @@map("alumni_lowongan")
+}
+
+model AlumniDonasi {
+  id        String   @id @default(uuid())
+  tenantId  String
+  donaturId String?
+  nama      String
+  jumlah    Float
+  tanggal   DateTime
+  tujuan    String?
+  bukti     String?
+  status    String   @default("PENDING")
+  createdAt DateTime @default(now())
+
+  @@map("alumni_donasi")
+}
+
+model AlumniEvent {
+  id        String   @id @default(uuid())
+  tenantId  String
+  judul     String
+  deskripsi String?
+  tanggal   DateTime
+  tempat    String?
+  jenis     String?
+  peserta   String?
+  foto      String?
+  createdAt DateTime @default(now())
+
+  @@map("alumni_event")
+}
+
+// ============================================================
+// V. PRAKERIN & INDUSTRI
+// ============================================================
+
+model PrakerinPerusahaan {
+  id           String    @id @default(uuid())
+  tenantId     String
+  nama         String
+  alamat       String?
+  kota         String?
+  telepon      String?
+  email        String?
+  bidang       String?
+  kontakPerson String?
+  mouFile      String?
+  mouMulai     DateTime?
+  mouSelesai   DateTime?
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  siswa PrakerinSiswa[]
+
+  @@map("prakerin_perusahaan")
+}
+
+model PrakerinSiswa {
+  id                  String             @id @default(uuid())
+  tenantId            String
+  siswaId             String
+  siswa               Siswa              @relation(fields: [siswaId], references: [id])
+  perusahaanId        String
+  perusahaan          PrakerinPerusahaan @relation(fields: [perusahaanId], references: [id])
+  pembimbingSekolahId String?
+  pembimbingSekolah   Gtk?               @relation(fields: [pembimbingSekolahId], references: [id])
+  pembimbingIndustri  String?
+  tanggalMulai        DateTime
+  tanggalSelesai      DateTime?
+  status              String             @default("AKTIF")
+  nilaiIndustri       Float?
+  nilaiSekolah        Float?
+  nilaiAkhir          Float?
+  sertifikat          String?
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+
+  jurnal PrakerinJurnal[]
+
+  @@map("prakerin_siswa")
+}
+
+model PrakerinJurnal {
+  id          String        @id @default(uuid())
+  prakerinId  String
+  prakerin    PrakerinSiswa @relation(fields: [prakerinId], references: [id])
+  tanggal     DateTime      @db.Date
+  kegiatan    String
+  hasil       String?
+  foto        String?
+  statusHadir String        @default("HADIR")
+  createdAt   DateTime      @default(now())
+
+  @@map("prakerin_jurnal")
+}
+
+model IndustriMitra {
+  id           String    @id @default(uuid())
+  tenantId     String
+  nama         String
+  alamat       String?
+  bidang       String?
+  kontakPerson String?
+  telepon      String?
+  email        String?
+  jenisMou     String?
+  mouFile      String?
+  mouTanggal   DateTime?
+  mouBerlaku   DateTime?
+  kerjaSama    String?
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@map("industri_mitra")
+}
+
+model SertifikasiKompetensi {
+  id          String    @id @default(uuid())
+  tenantId    String
+  nama        String
+  lsp         String?
+  skema       String?
+  tanggal     DateTime?
+  peserta     String?
+  jumlahLulus Int?
+  createdAt   DateTime  @default(now())
+
+  @@map("sertifikasi_kompetensi")
+}
+
+// ============================================================
+// W. KOMUNIKASI
+// ============================================================
+
+model ChatRoom {
+  id        String   @id @default(uuid())
+  tenantId  String
+  nama      String?
+  jenis     String
+  deskripsi String?
+  createdAt DateTime @default(now())
+
+  members  ChatMember[]
+  messages ChatMessage[]
+
+  @@map("chat_rooms")
+}
+
+model ChatMember {
+  id         String    @id @default(uuid())
+  roomId     String
+  room       ChatRoom  @relation(fields: [roomId], references: [id])
+  userId     String
+  user       User      @relation(fields: [userId], references: [id])
+  role       String    @default("MEMBER")
+  joinedAt   DateTime  @default(now())
+  lastReadAt DateTime?
+
+  @@unique([roomId, userId])
+  @@map("chat_members")
+}
+
+model ChatMessage {
+  id        String   @id @default(uuid())
+  roomId    String
+  room      ChatRoom @relation(fields: [roomId], references: [id])
+  senderId  String
+  sender    User     @relation("sender", fields: [senderId], references: [id])
+  content   String?
+  fileUrl   String?
+  fileType  String?
+  isDeleted Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@map("chat_messages")
+  @@index([roomId, createdAt])
+}
+
+model Pengumuman {
+  id           String    @id @default(uuid())
+  tenantId     String
+  judul        String
+  konten       String
+  jenis        String    @default("INFO")
+  targetRole   String?
+  targetRombel String?
+  lampiran     String?
+  publishAt    DateTime?
+  isPublished  Boolean   @default(false)
+  dibuatOleh   String
+  user         User      @relation(fields: [dibuatOleh], references: [id])
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  reads PengumumanRead[]
+
+  @@map("pengumuman")
+}
+
+model PengumumanRead {
+  id           String     @id @default(uuid())
+  pengumumanId String
+  pengumuman   Pengumuman @relation(fields: [pengumumanId], references: [id])
+  userId       String
+  readAt       DateTime   @default(now())
+
+  @@unique([pengumumanId, userId])
+  @@map("pengumuman_read")
+}
+
+model Survey {
+  id             String   @id @default(uuid())
+  tenantId       String
+  judul          String
+  deskripsi      String?
+  jenis          String?
+  targetRole     String?
+  tanggalMulai   DateTime
+  tanggalSelesai DateTime
+  isAnonymous    Boolean  @default(false)
+  isActive       Boolean  @default(true)
+  dibuatOleh     String?
+  createdAt      DateTime @default(now())
+
+  pertanyaan SurveyPertanyaan[]
+  responses  SurveyResponse[]
+
+  @@map("survey")
+}
+
+model SurveyPertanyaan {
+  id         String  @id @default(uuid())
+  surveyId   String
+  survey     Survey  @relation(fields: [surveyId], references: [id])
+  pertanyaan String
+  tipe       String
+  opsi       String?
+  urutan     Int     @default(0)
+  wajib      Boolean @default(true)
+
+  @@map("survey_pertanyaan")
+}
+
+model SurveyResponse {
+  id          String   @id @default(uuid())
+  surveyId    String
+  survey      Survey   @relation(fields: [surveyId], references: [id])
+  responderId String?
+  responder   User?    @relation(fields: [responderId], references: [id])
+  jawaban     String
+  createdAt   DateTime @default(now())
+
+  @@map("survey_response")
+}
+
+model GaleriAlbum {
+  id        String    @id @default(uuid())
+  tenantId  String
+  judul     String
+  deskripsi String?
+  kategori  String?
+  tanggal   DateTime?
+  cover     String?
+  createdAt DateTime  @default(now())
+
+  items GaleriItem[]
+
+  @@map("galeri_album")
+}
+
+model GaleriItem {
+  id         String      @id @default(uuid())
+  albumId    String
+  album      GaleriAlbum @relation(fields: [albumId], references: [id])
+  fileUrl    String
+  fileType   String
+  caption    String?
+  uploadOleh String?
+  uploader   User?       @relation(fields: [uploadOleh], references: [id])
+  createdAt  DateTime    @default(now())
+
+  @@map("galeri_item")
+}
+
+// ============================================================
+// X. HELPDESK
+// ============================================================
+
+model HelpTicket {
+  id          String    @id @default(uuid())
+  tenantId    String
+  nomorTicket String?
+  judul       String
+  deskripsi   String?
+  kategori    String
+  prioritas   String    @default("NORMAL")
+  lokasi      String?
+  foto        String?
+  creatorId   String
+  creator     User      @relation("ticketCreator", fields: [creatorId], references: [id])
+  assigneeId  String?
+  assignee    User?     @relation("ticketAssignee", fields: [assigneeId], references: [id])
+  status      String    @default("OPEN")
+  rating      Int?
+  resolvedAt  DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  comments HelpTicketComment[]
+
+  @@index([tenantId, status])
+  @@index([creatorId])
+  @@map("help_tickets")
+}
+
+model HelpTicketComment {
+  id        String     @id @default(uuid())
+  ticketId  String
+  ticket    HelpTicket @relation(fields: [ticketId], references: [id])
+  authorId  String
+  konten    String
+  lampiran  String?
+  createdAt DateTime   @default(now())
+
+  @@map("help_ticket_comments")
+}
+
+// ============================================================
+// Y. PPDB ONLINE
+// ============================================================
+
+model PpdbPeriode {
+  id               String   @id @default(uuid())
+  tenantId         String
+  tahunAjaran      String
+  nama             String
+  tanggalMulai     DateTime
+  tanggalSelesai   DateTime
+  kuotaTotal       Int?
+  biayaPendaftaran Float?
+  persyaratan      String?
+  isActive         Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  pendaftar PpdbPendaftar[]
+
+  @@map("ppdb_periode")
+}
+
+model PpdbPendaftar {
+  id                      String      @id @default(uuid())
+  periodeId               String
+  periode                 PpdbPeriode @relation(fields: [periodeId], references: [id])
+  nomorPendaftaran        String?
+  namaLengkap             String
+  nik                     String?
+  nisn                    String?
+  tempatLahir             String?
+  tanggalLahir            DateTime?
+  jenisKelamin            String?
+  agama                   String?
+  alamat                  String?
+  telepon                 String?
+  email                   String?
+  asalSekolah             String?
+  nilaiRapor              String?
+  programKeahlianPilihan1 String?
+  programKeahlianPilihan2 String?
+  namaAyah                String?
+  namaIbu                 String?
+  teleponOrtu             String?
+  foto                    String?
+  status                  String      @default("MENDAFTAR")
+  createdAt               DateTime    @default(now())
+  updatedAt               DateTime    @updatedAt
+
+  dokumen PpdbDokumen[]
+  seleksi PpdbSeleksi?
+
+  @@map("ppdb_pendaftar")
+}
+
+model PpdbDokumen {
+  id          String        @id @default(uuid())
+  pendaftarId String
+  pendaftar   PpdbPendaftar @relation(fields: [pendaftarId], references: [id])
+  jenis       String
+  fileUrl     String
+  isVerified  Boolean       @default(false)
+  catatan     String?
+  createdAt   DateTime      @default(now())
+
+  @@map("ppdb_dokumen")
+}
+
+model PpdbSeleksi {
+  id           String        @id @default(uuid())
+  pendaftarId  String        @unique
+  pendaftar    PpdbPendaftar @relation(fields: [pendaftarId], references: [id])
+  nilaiTes     Float?
+  nilaiRapor   Float?
+  nilaiTotal   Float?
+  peringkat    Int?
+  hasilSeleksi String?
+  catatan      String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@map("ppdb_seleksi")
+}
+
+model PpdbDaftarUlang {
+  id              String   @id @default(uuid())
+  pendaftarId     String
+  tanggal         DateTime
+  buktiPembayaran String?
+  nominalBayar    Float?
+  status          String   @default("PENDING")
+  petugasId       String?
+  createdAt       DateTime @default(now())
+
+  @@map("ppdb_daftar_ulang")
+}
+
+// ============================================================
+// Z. DAPODIK SYNC
+// ============================================================
+
+model DapodikConfig {
+  id        String    @id @default(uuid())
+  tenantId  String    @unique
+  host      String
+  npsn      String
+  token     String
+  lastSync  DateTime?
+  isActive  Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@map("dapodik_config")
+}
+
+model DapodikSyncLog {
+  id             String   @id @default(uuid())
+  tenantId       String
+  tanggal        DateTime @default(now())
+  jenis          String
+  jumlahData     Int?
+  jumlahBaru     Int?
+  jumlahUpdate   Int?
+  jumlahSama     Int?
+  status         String
+  detail         String?
+  dijalankanOleh String?
+  createdAt      DateTime @default(now())
+
+  @@map("dapodik_sync_log")
+}
+
+// ============================================================
+// AA. MUTU, KPI, EVALUASI, PROGRAM KERJA
+// ============================================================
+
+model MutuStandar {
+  id          String   @id @default(uuid())
+  tenantId    String
+  bidang      String
+  indikator   String
+  target      String?
+  tahunAjaran String?
+  createdAt   DateTime @default(now())
+
+  evaluasi MutuEvaluasi[]
+
+  @@map("mutu_standar")
+}
+
+model MutuEvaluasi {
+  id               String      @id @default(uuid())
+  standarId        String
+  standar          MutuStandar @relation(fields: [standarId], references: [id])
+  periode          String?
+  realisasi        String?
+  persentase       Float?
+  status           String?
+  temuan           String?
+  tindakanKorektif String?
+  rtl              String?
+  picRtl           String?
+  deadlineRtl      DateTime?
+  statusRtl        String?     @default("BELUM")
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+
+  @@map("mutu_evaluasi")
+}
+
+model KpiSekolah {
+  id          String   @id @default(uuid())
+  tenantId    String
+  bidang      String
+  indikator   String
+  target      String?
+  realisasi   String?
+  persentase  Float?
+  tahunAjaran String?
+  semester    Int?
+  status      String?
+  rtl         String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("kpi_sekolah")
+}
+
+model ProgramKerja {
+  id           String    @id @default(uuid())
+  tenantId     String
+  tahunAjaran  String
+  bidang       String
+  program      String
+  kegiatan     String?
+  sasaran      String?
+  target       String?
+  anggaran     Float?
+  pelaksanaan  String?
+  hasil        String?
+  kendala      String?
+  evaluasi     String?
+  tindakLanjut String?
+  pic          String?
+  deadline     DateTime?
+  status       String    @default("RENCANA")
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@map("program_kerja")
+}
+
+model Pengaduan {
+  id          String   @id @default(uuid())
+  tenantId    String
+  pelapor     String?
+  kategori    String
+  isi         String
+  bukti       String?
+  status      String   @default("BARU")
+  disposisiKe String?
+  penanganan  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("pengaduan")
+}
+
+model K3Lingkungan {
+  id        String   @id @default(uuid())
+  tenantId  String
+  jenis     String
+  tanggal   DateTime
+  lokasi    String?
+  deskripsi String?
+  tindakan  String?
+  pencatat  String?
+  foto      String?
+  status    String   @default("OPEN")
+  createdAt DateTime @default(now())
+
+  @@map("k3_lingkungan")
+}
+
+// ============================================================
+// BB. TEFA
+// ============================================================
+
+model TefaUnit {
+  id              String   @id @default(uuid())
+  tenantId        String
+  nama            String
+  bidang          String?
+  deskripsi       String?
+  penanggungJawab String?
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  produk  TefaProdukJasa[]
+  pesanan TefaPesanan[]
+
+  @@map("tefa_unit")
+}
+
+model TefaProdukJasa {
+  id        String   @id @default(uuid())
+  unitId    String
+  unit      TefaUnit @relation(fields: [unitId], references: [id])
+  nama      String
+  jenis     String
+  harga     Float?
+  deskripsi String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("tefa_produk_jasa")
+}
+
+model TefaPesanan {
+  id             String    @id @default(uuid())
+  tenantId       String
+  unitId         String
+  unit           TefaUnit  @relation(fields: [unitId], references: [id])
+  pelanggan      String
+  telepon        String?
+  itemPesanan    String?
+  totalBiaya     Float?
+  siswaIds       String?
+  guruId         String?
+  status         String    @default("BARU")
+  tanggalMasuk   DateTime
+  tanggalTarget  DateTime?
+  tanggalSelesai DateTime?
+  catatan        String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@map("tefa_pesanan")
+}
+
+model TugasTambahan {
+  id                  String    @id @default(uuid())
+  tenantId            String
+  tahunAjaran         String    @default("2026/2027")
+  semester            Int       @default(1)
+  roleJabatan         String    // WAKA_KURIKULUM, WAKA_KESISWAAN, WAKA_SARPRAS, WAKA_HUMAS, KAPRODI, WALI_KELAS
+  gtkId               String?
+  gtk                 Gtk?      @relation(fields: [gtkId], references: [id])
+  urutan              Int       // 1, 2, 3... Urutan eksekusi sekuensial
+  judulTugas          String
+  kategori            String?   // SUPERVISI, VALIDASI, INVENTARISASI, HOME_VISIT, MOU_INDUSTRI, DLL
+  deskripsi           String    @db.Text
+  targetOutput        String?
+  deadline            DateTime?
+  bobotKpi            Float     @default(10.0) // Bobot persentase penilaian KPI (misal 10%)
+  status              String    @default("TERKUNCI") // TERKUNCI, TERBUKA, SEDANG_DIKERJAKAN, MENUNGGU_VALIDASI, DISETUJUI, PERLU_REVISI
+  tanggalMulai        DateTime?
+  tanggalSelesai      DateTime?
+  laporanHasil        String?   @db.Text
+  buktiFisikUrl       String?
+  buktiFisikType      String?   // FOTO, DOKUMEN, VIDEO_LINK
+  buktiFisikVideoLink String?
+  namaFileBukti       String?
+  catatanValidasi     String?   @db.Text
+  nilaiSkor           Float?    // 0 - 100
+  divalidasiOleh      String?
+  tanggalValidasi     DateTime?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  @@index([tenantId, roleJabatan, urutan])
+  @@map("tugas_tambahan")
+}

@@ -1,0 +1,14 @@
+{
+    "app_name": "DW REV.4.0",
+    "primary_color": "#1E3A8A",
+    "npsn": "20517715",
+    "school_name": "SMK DHARMA WANITA KROMENGAN",
+    "accent_color": "#2563EB",
+    "api_base_url": "https://api.smkdw.id/api",
+    "logo_asset": "assets/icons/icon.png",
+    "address": "Kromengan, Kab. Malang, Jawa Timur",
+    "school_short_name": "SMK DW Kromengan",
+    "tenant_id": "SMK-DW-KROMENGAN",
+    "hero_badge": "SMK Bisa! SMK Hebat!",
+    "tagline": "Unggul, Berkarakter & Terpercaya"
+}

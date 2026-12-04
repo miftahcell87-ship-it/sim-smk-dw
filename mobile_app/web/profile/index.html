@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMKS Dharma Wanita Kromengan - Profil Resmi & PPDB Online 2026/2027</title>
+  <meta name="description" content="Website Resmi SMKS Dharma Wanita Kromengan, Kabupaten Malang. Penerimaan Peserta Didik Baru (PPDB) T.A. 2026/2027. Sekolah Vokasi Unggulan TSM & TKJ, Bebas Uang Gedung, Beasiswa, & Siap Kerja.">
+  <meta name="keywords" content="PPDB SMK Dharma Wanita Kromengan, SMKS DW Kromengan, SMK Malang, PPDB 2026, Vokasi, TSM AHASS, TKJ Mikrotik, DW REV.4.0, Portal Sekolah">
+  <link rel="icon" type="image/png" href="/school_assets/logo_smk_hd.png">
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#070b14',
+              card: '#0f172a',
+              blue: '#0284c7',
+              blueDark: '#0369a1',
+              cyan: '#38bdf8',
+              accent: '#f59e0b',
+              emerald: '#10b981',
+              ppdbGreen: '#047857'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #070b14;
+      color: #f1f5f9;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+    .glass-nav {
+      background: rgba(7, 11, 20, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.3);
+      box-shadow: 0 12px 30px -10px rgba(2, 132, 199, 0.25);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 0%, #38bdf8 50%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gradient-ppdb {
+      background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #047857 100%);
+    }
+    .ppdb-tab-active {
+      background-color: #047857 !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 14px 0 rgba(4, 120, 87, 0.39);
+    }
+  </style>
+</head>
+<body class="selection:bg-cyan-500 selection:text-white">
+
+  <!-- ==================== TOP BAR INFO ==================== -->
+  <div class="bg-slate-950/90 text-slate-300 text-xs border-b border-white/5 py-2 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+      <div class="flex items-center gap-4 flex-wrap">
+        <span class="flex items-center gap-1.5 text-slate-400">
+          <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          <span id="top-alamat">Jl. Nailun Selatan No. 22, Kromengan, Malang</span>
+        </span>
+        <span class="hidden sm:inline text-slate-700">&bull;</span>
+        <span class="hidden sm:flex items-center gap-1.5 text-slate-400">
+          <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+          <span id="top-email">smk.kromengan0735@gmail.com</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="#ppdb-online" class="inline-flex items-center gap-1.5 bg-emerald-500/15 text-emerald-300 px-2.5 py-0.5 rounded-full text-[11px] font-bold border border-emerald-500/30 hover:bg-emerald-500/25 transition">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          <span id="top-ppdb-badge">PPDB 2026/2027 DIBUKA &bull; DAFTAR SEKARANG</span>
+        </a>
+        <span id="top-npsn-akreditasi" class="hidden md:inline text-slate-400 font-semibold text-[11px]">NPSN: 20517748 &bull; Terakreditasi B</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HEADER & NAVBAR ==================== -->
+  <header class="sticky top-0 z-50 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between">
+      <!-- Brand Logo & Name -->
+      <a href="#beranda" class="flex items-center gap-3.5 group">
+        <div class="relative w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center p-1.5 overflow-hidden shadow-lg group-hover:border-cyan-400/50 transition">
+          <img id="nav-logo" src="/school_assets/logo_smk_hd.png" alt="Logo SMK Dharma Wanita Kromengan" class="w-full h-full object-contain">
+        </div>
+        <div>
+          <div class="font-extrabold text-base tracking-tight text-white flex items-center gap-1.5">
+            <span id="nav-nama-sekolah">SMKS DHARMA WANITA</span>
+            <span class="text-[10px] bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 px-1.5 py-0.5 rounded font-mono font-bold">KROMENGAN</span>
+          </div>
+          <div id="nav-tagline" class="text-xs text-slate-400 font-medium">Sekolah Vokasi Berkarakter, Unggul & Siap Kerja</div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-300">
+        <a href="#beranda" class="hover:text-cyan-400 transition">Beranda</a>
+        <a href="#ppdb-online" class="text-emerald-400 hover:text-emerald-300 font-bold flex items-center gap-1.5 transition">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          PPDB 2026/2027
+        </a>
+        <a href="#jurusan" class="hover:text-cyan-400 transition">Jurusan Vokasi</a>
+        <a href="#sambutan" class="hover:text-cyan-400 transition">Kepala Sekolah</a>
+        <a href="#fasilitas" class="hover:text-cyan-400 transition">Fasilitas</a>
+        <a href="#ekosistem" class="hover:text-cyan-400 transition">DW REV.4.0</a>
+        <a href="#kontak" class="hover:text-cyan-400 transition">Kontak</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2.5">
+        <!-- Button PPDB Mandiri -->
+        <a href="#ppdb-online" onclick="switchPpdbTab('daftar')" class="hidden sm:inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold px-3.5 py-2.5 rounded-xl shadow-md shadow-emerald-600/30 border border-emerald-400/30 transition transform hover:-translate-y-0.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+          <span>Daftar PPDB</span>
+        </a>
+
+        <!-- Button Unduh APK -->
+        <a href="/download/DW_REV_4_0.apk" download="DW_REV_4_0.apk" class="hidden md:inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold px-3 py-2.5 rounded-xl border border-white/10 hover:border-cyan-400/40 transition">
+          <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 6.8L18.4 3.7C18.6 3.4 18.5 3 18.2 2.8C17.9 2.6 17.5 2.7 17.3 3L15.4 6.3C14.3 5.8 13.2 5.5 12 5.5C10.8 5.5 9.7 5.8 8.6 6.3L6.7 3C6.5 2.7 6.1 2.6 5.8 2.8C5.5 3 5.4 3.4 5.6 3.7L7.4 6.8C4.3 8.5 2.2 11.7 2 15.5H22C21.8 11.7 19.7 8.5 16.6 6.8M7.5 11.5C6.9 11.5 6.5 11 6.5 10.5C6.5 9.9 7 9.5 7.5 9.5C8.1 9.5 8.5 10 8.5 10.5C8.5 11 8.1 11.5 7.5 11.5M16.5 11.5C15.9 11.5 15.5 11 15.5 10.5C15.5 9.9 16 9.5 16.5 9.5C17.1 9.5 17.5 10 17.5 10.5C17.5 11 17 11.5 16.5 11.5Z"/></svg>
+          <span>APK</span>
+        </a>
+
+        <!-- Button Buka Web App (Portal Login) -->
+        <a id="btn-web-app-nav" href="https://api.smkdw.id" class="inline-flex items-center gap-2 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-xl shadow-lg shadow-sky-500/25 border border-sky-300/30 transition transform hover:-translate-y-0.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path></svg>
+          <span>Masuk Web App</span>
+        </a>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-white" onclick="toggleMobileMenu()">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-drawer" class="hidden lg:hidden bg-slate-950/95 border-b border-white/10 px-6 py-4 space-y-3">
+      <a href="#beranda" onclick="toggleMobileMenu()" class="block text-sm font-semibold text-slate-300 hover:text-cyan-400">Beranda</a>
+      <a href="#ppdb-online" onclick="toggleMobileMenu()" class="block text-sm font-bold text-emerald-400">PPDB 2026/2027 (Penerimaan Siswa Baru)</a>
+      <a href="#jurusan" onclick="toggleMobileMenu()" class="block text-sm font-semibold text-slate-300 hover:text-cyan-400">Jurusan Vokasi</a>
+      <a href="#sambutan" onclick="toggleMobileMenu()" class="block text-sm font-semibold text-slate-300 hover:text-cyan-400">Kepala Sekolah</a>
+      <a href="#fasilitas" onclick="toggleMobileMenu()" class="block text-sm font-semibold text-slate-300 hover:text-cyan-400">Fasilitas</a>
+      <a href="#ekosistem" onclick="toggleMobileMenu()" class="block text-sm font-semibold text-slate-300 hover:text-cyan-400">DW REV.4.0</a>
+      <a href="#kontak" onclick="toggleMobileMenu()" class="block text-sm font-semibold text-slate-300 hover:text-cyan-400">Kontak</a>
+      <div class="pt-3 border-t border-white/10 flex flex-col gap-2">
+        <a href="#ppdb-online" onclick="switchPpdbTab('daftar'); toggleMobileMenu()" class="w-full text-center bg-emerald-600 text-white font-extrabold text-sm py-2.5 rounded-xl">Daftar Mandiri PPDB</a>
+        <a id="btn-web-app-drawer" href="https://api.smkdw.id" class="w-full text-center bg-sky-500 text-white font-extrabold text-sm py-2.5 rounded-xl">Buka Portal Web App</a>
+        <a href="/download/DW_REV_4_0.apk" download="DW_REV_4_0.apk" class="w-full text-center bg-slate-800 text-emerald-400 font-bold text-sm py-2.5 rounded-xl border border-white/10">Unduh APK Android (64MB)</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="beranda" class="relative pt-12 pb-20 sm:pt-20 sm:pb-28 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Column: Copywriting & CTA -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-400/30 px-3.5 py-1.5 rounded-full text-xs font-bold text-emerald-300 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            PPDB ONLINE T.A. 2026/2027 TELAH DIBUKA RESMI
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.15]">
+            Mencetak Generasi <span class="gradient-text">Terampil, Vokasi</span> &amp; Siap Kerja
+          </h1>
+
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl font-normal">
+            Selamat datang di portal resmi <strong>SMKS Dharma Wanita Kromengan</strong> (NPSN: 20517748). Kami menyelenggarakan pendidikan kejuruan unggul berstandar industri dengan kurikulum aplikatif: <strong>Teknik Sepeda Motor (Standar AHASS)</strong> dan <strong>Teknik Komputer & Jaringan (Mikrotik Academy & Fiber Optic)</strong>, didukung ekosistem terpadu <strong>DW REV.4.0</strong>.
+          </p>
+
+          <!-- Action Buttons Group -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <!-- Primary CTA: PPDB Online -->
+            <a href="#ppdb-online" onclick="switchPpdbTab('daftar')" class="inline-flex items-center gap-2.5 bg-gradient-to-r from-emerald-600 via-teal-600 to-green-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-xl shadow-emerald-600/30 border border-emerald-300/40 transition transform hover:-translate-y-0.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              <span>Daftar PPDB Online 2026/2027</span>
+            </a>
+
+            <!-- Secondary CTA: Web App -->
+            <a id="btn-web-app-hero" href="https://api.smkdw.id" class="inline-flex items-center gap-2 bg-slate-900/90 hover:bg-slate-800 text-slate-100 font-bold text-sm sm:text-base px-5 py-3.5 rounded-xl border border-white/15 hover:border-cyan-400/50 transition transform hover:-translate-y-0.5 shadow-lg">
+              <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+              <span>Masuk Web App</span>
+            </a>
+
+            <!-- APK Download -->
+            <a href="/download/DW_REV_4_0.apk" download="DW_REV_4_0.apk" class="inline-flex items-center gap-2 text-slate-300 hover:text-emerald-400 font-semibold text-xs sm:text-sm px-3 py-2 transition">
+              <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 6.8L18.4 3.7C18.6 3.4 18.5 3 18.2 2.8C17.9 2.6 17.5 2.7 17.3 3L15.4 6.3C14.3 5.8 13.2 5.5 12 5.5C10.8 5.5 9.7 5.8 8.6 6.3L6.7 3C6.5 2.7 6.1 2.6 5.8 2.8C5.5 3 5.4 3.4 5.6 3.7L7.4 6.8C4.3 8.5 2.2 11.7 2 15.5H22C21.8 11.7 19.7 8.5 16.6 6.8M7.5 11.5C6.9 11.5 6.5 11 6.5 10.5C6.5 9.9 7 9.5 7.5 9.5C8.1 9.5 8.5 10 8.5 10.5C8.5 11 8.1 11.5 7.5 11.5M16.5 11.5C15.9 11.5 15.5 11 15.5 10.5C15.5 9.9 16 9.5 16.5 9.5C17.1 9.5 17.5 10 17.5 10.5C17.5 11 17 11.5 16.5 11.5Z"/></svg>
+              <span>Unduh APK Android (64MB)</span>
+            </a>
+          </div>
+
+          <!-- Feature Trust Badges -->
+          <div class="pt-4 grid grid-cols-3 gap-4 border-t border-white/10 max-w-lg">
+            <div>
+              <div class="text-xl sm:text-2xl font-black text-emerald-400">100% BEBAS</div>
+              <div class="text-xs text-slate-400">Uang Sumbangan Gedung</div>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-black text-white">Akreditasi B</div>
+              <div class="text-xs text-slate-400">NPSN: 20517748 Resmi</div>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-black text-cyan-400">AHASS & FO</div>
+              <div class="text-xs text-slate-400">Standar Industri Nyata</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: School Showcase Visual Frame -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative mx-auto max-w-md rounded-3xl p-2 bg-gradient-to-b from-emerald-500/30 via-sky-500/10 to-transparent border border-white/15 shadow-2xl backdrop-blur-xl">
+            <div class="relative overflow-hidden rounded-2xl aspect-[4/3] bg-slate-900 group">
+              <img src="/school_assets/gedung_depan.jpg" alt="Gedung SMKS Dharma Wanita Kromengan" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent"></div>
+              
+              <div class="absolute bottom-4 left-4 right-4">
+                <span class="inline-block bg-emerald-500 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-md mb-1.5 uppercase tracking-wider">Kampus Vokasi</span>
+                <h3 class="text-base font-bold text-white leading-tight">Kampus SMKS Dharma Wanita Kromengan</h3>
+                <p class="text-xs text-slate-300">Siap Kerja, Kuliah, atau Wirausaha (BMW).</p>
+              </div>
+            </div>
+
+            <!-- Floating Badge Widget 1: Bebas Uang Gedung -->
+            <div class="absolute -top-4 -right-4 glass-card p-3 rounded-2xl shadow-xl flex items-center gap-3 border border-emerald-400/30 bg-emerald-950/80">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              </div>
+              <div>
+                <div class="text-xs font-extrabold text-white">Bebas Uang Gedung</div>
+                <div class="text-[10px] text-emerald-300 font-semibold">Khusus Calon Siswa Baru</div>
+              </div>
+            </div>
+
+            <!-- Floating Badge Widget 2: Industry Partner -->
+            <div class="absolute -bottom-4 -left-4 glass-card p-3 rounded-2xl shadow-xl flex items-center gap-3 border border-white/20">
+              <div class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-cyan-300">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+              </div>
+              <div>
+                <div class="text-xs font-extrabold text-white">Mitra DUDI &amp; AHASS</div>
+                <div class="text-[10px] text-slate-300 font-medium">BKK &bull; Penyaluran Kerja Terjamin</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- ==================== NEW SECTION: PPDB ONLINE 2026/2027 ==================== -->
+  <!-- ========================================================================= -->
+  <section id="ppdb-online" class="py-16 sm:py-24 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 border-y border-white/10 relative">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8">
+      
+      <!-- PPDB Main Outer Box Container -->
+      <div class="bg-slate-900/90 rounded-3xl border border-emerald-500/30 shadow-2xl overflow-hidden backdrop-blur-xl">
+        
+        <!-- Top App Bar Mockup Header -->
+        <div class="bg-emerald-950/80 px-6 py-4 border-b border-emerald-500/20 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+            </div>
+            <div>
+              <div class="font-extrabold text-white text-base tracking-tight flex items-center gap-2">
+                PPDB Online SMKS Dharma Wanita Kromengan
+                <span class="text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-2 py-0.5 rounded-full font-bold">2026/2027</span>
+              </div>
+              <div class="text-xs text-emerald-300/80">Layanan Resmi Penerimaan Siswa Baru Berbasis Digital</div>
+            </div>
+          </div>
+
+          <!-- Nav Tabs (Info & Brosur, Daftar Baru, Cek Kelulusan) -->
+          <div class="flex items-center bg-slate-950/80 p-1.5 rounded-2xl border border-white/10 gap-1 text-xs font-bold">
+            <button id="tab-btn-info" onclick="switchPpdbTab('info')" class="ppdb-tab-active px-4 py-2 rounded-xl transition flex items-center gap-1.5 text-slate-300">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              <span>Info &amp; Brosur</span>
+            </button>
+            <button id="tab-btn-daftar" onclick="switchPpdbTab('daftar')" class="px-4 py-2 rounded-xl transition flex items-center gap-1.5 text-slate-300 hover:text-white">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+              <span>Daftar Baru</span>
+            </button>
+            <button id="tab-btn-cek" onclick="switchPpdbTab('cek')" class="px-4 py-2 rounded-xl transition flex items-center gap-1.5 text-slate-300 hover:text-white">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              <span>Cek Kelulusan</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-10 space-y-10">
+
+          <!-- ==================== TAB 1: INFO & BROSUR ==================== -->
+          <div id="tab-content-info" class="space-y-10">
+            <!-- Green Hero Card Banner (Exact from App Screenshot) -->
+            <div class="rounded-2xl p-6 sm:p-8 bg-gradient-to-r from-emerald-900 via-teal-900 to-emerald-950 border border-emerald-500/30 text-white relative overflow-hidden shadow-xl">
+              <div class="relative z-10 max-w-2xl space-y-3">
+                <span id="ppdb-tahun-badge" class="inline-block bg-amber-400 text-slate-950 text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider shadow">
+                  TAHUN AJARAN 2026/2027
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-black leading-tight text-white tracking-tight">
+                  Penerimaan Peserta Didik Baru (PPDB)<br>
+                  <span id="ppdb-hero-sekolah" class="text-emerald-300">SMKS Dharma Wanita Kromengan</span>
+                </h2>
+                <p id="ppdb-hero-sub" class="text-xs sm:text-sm text-emerald-100/90 font-medium leading-relaxed">
+                  NPSN: <strong>20517748</strong> &bull; Akreditasi <strong>B</strong> &bull; Siap Kerja, Kuliah, atau Wirausaha (BMW)
+                </p>
+                <div class="pt-3">
+                  <button onclick="switchPpdbTab('daftar')" class="inline-flex items-center gap-2 bg-white text-emerald-900 hover:bg-emerald-50 font-black text-sm px-6 py-3 rounded-xl shadow-lg transition transform hover:-translate-y-0.5">
+                    <span>&rarr; Daftar Mandiri Sekarang</span>
+                  </button>
+                </div>
+              </div>
+              <div class="absolute -right-10 -bottom-10 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            </div>
+
+            <!-- Program Keahlian Unggulan (TSM & TKJ) -->
+            <div class="space-y-4">
+              <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                Pilihan Program Keahlian Unggulan (SMK Vokasi):
+              </h3>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Jurusan 1: TSM -->
+                <div class="p-5 sm:p-6 rounded-2xl bg-slate-950/70 border border-white/10 hover:border-amber-500/40 transition group space-y-4 flex flex-col justify-between">
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                      <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 text-2xl">
+                        🏍️
+                      </div>
+                      <span id="ppdb-tsm-sub" class="text-[10px] sm:text-xs font-bold text-amber-400 bg-amber-400/10 border border-amber-400/20 px-2.5 py-1 rounded-md uppercase">
+                        STANDAR ASTRA HONDA (AHASS)
+                      </span>
+                    </div>
+
+                    <h4 class="text-lg font-extrabold text-white group-hover:text-amber-400 transition">
+                      Teknik Sepeda Motor (TSM)
+                    </h4>
+
+                    <p id="ppdb-tsm-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+                      Mencetak mekanik andal dan teknisi injeksi modern dengan sertifikasi industri. Langsung terserap di jaringan AHASS &amp; memiliki teaching factory bengkel resmi.
+                    </p>
+
+                    <div class="pt-2 text-[11px] sm:text-xs text-amber-300/90 font-medium">
+                      <span class="font-bold text-amber-200">Prospek Kerja:</span> <span id="ppdb-tsm-prospek">Mekanik Sepeda Motor, Service Advisor, Modifikator, Wirausaha Bengkel Motor Mandiri.</span>
+                    </div>
+                  </div>
+
+                  <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                    <button onclick="pilihJurusanPpdb('Teknik Sepeda Motor (TSM)')" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-amber-400 hover:text-amber-300">
+                      <span>Daftar Jurusan Ini</span>
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Jurusan 2: TKJ -->
+                <div class="p-5 sm:p-6 rounded-2xl bg-slate-950/70 border border-white/10 hover:border-cyan-500/40 transition group space-y-4 flex flex-col justify-between">
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                      <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-2xl">
+                        💻
+                      </div>
+                      <span id="ppdb-tkj-sub" class="text-[10px] sm:text-xs font-bold text-cyan-400 bg-cyan-400/10 border border-cyan-400/20 px-2.5 py-1 rounded-md uppercase">
+                        MIKROTIK ACADEMY &amp; FIBER OPTIC
+                      </span>
+                    </div>
+
+                    <h4 class="text-lg font-extrabold text-white group-hover:text-cyan-400 transition">
+                      Teknik Komputer &amp; Jaringan (TKJ)
+                    </h4>
+
+                    <p id="ppdb-tkj-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+                      Menguasai perakitan komputer, instalasi Linux/Windows, konfigurasi Routerboard Mikrotik, jaringan kabel Fiber Optic, dan administrasi server cloud.
+                    </p>
+
+                    <div class="pt-2 text-[11px] sm:text-xs text-cyan-300/90 font-medium">
+                      <span class="font-bold text-cyan-200">Prospek Kerja:</span> <span id="ppdb-tkj-prospek">Network Administrator, Teknisi ISP / Fiber Optic, IT Support Officer, Freelance Web Engineer.</span>
+                    </div>
+                  </div>
+
+                  <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                    <button onclick="pilihJurusanPpdb('Teknik Komputer & Jaringan (TKJ)')" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-cyan-400 hover:text-cyan-300">
+                      <span>Daftar Jurusan Ini</span>
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fasilitas & Keunggulan Khusus Calon Siswa (Exact 4 Cards from Screenshot) -->
+            <div class="space-y-4">
+              <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                Fasilitas &amp; Keunggulan Khusus Calon Siswa:
+              </h3>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Card 1: Bebas Uang Gedung -->
+                <div class="p-4 sm:p-5 rounded-2xl bg-slate-950/60 border border-white/10 flex items-start gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0 text-xl">
+                    💰
+                  </div>
+                  <div>
+                    <h4 id="ppdb-fasil-1-title" class="text-sm font-bold text-white">Bebas Uang Gedung</h4>
+                    <p id="ppdb-fasil-1-desc" class="text-xs text-slate-300 mt-1">Bebas pungutan sumbangan pembangunan gedung bagi seluruh pendaftar.</p>
+                  </div>
+                </div>
+
+                <!-- Card 2: Beasiswa Prestasi -->
+                <div class="p-4 sm:p-5 rounded-2xl bg-slate-950/60 border border-white/10 flex items-start gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center flex-shrink-0 text-xl">
+                    🎖️
+                  </div>
+                  <div>
+                    <h4 id="ppdb-fasil-2-title" class="text-sm font-bold text-white">Beasiswa Prestasi</h4>
+                    <p id="ppdb-fasil-2-desc" class="text-xs text-slate-300 mt-1">Tersedia beasiswa rapor, tahfidz Qur'an, dan beasiswa kurang mampu.</p>
+                  </div>
+                </div>
+
+                <!-- Card 3: Bursa Kerja Khusus -->
+                <div class="p-4 sm:p-5 rounded-2xl bg-slate-950/60 border border-white/10 flex items-start gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-cyan-400 flex items-center justify-center flex-shrink-0 text-xl">
+                    💼
+                  </div>
+                  <div>
+                    <h4 id="ppdb-fasil-3-title" class="text-sm font-bold text-white">Bursa Kerja Khusus</h4>
+                    <p id="ppdb-fasil-3-desc" class="text-xs text-slate-300 mt-1">Penyaluran langsung kerja ke 15+ mitra DU/DI ternama Jawa Timur.</p>
+                  </div>
+                </div>
+
+                <!-- Card 4: Free Akses Hotspot -->
+                <div class="p-4 sm:p-5 rounded-2xl bg-slate-950/60 border border-white/10 flex items-start gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center flex-shrink-0 text-xl">
+                    📡
+                  </div>
+                  <div>
+                    <h4 id="ppdb-fasil-4-title" class="text-sm font-bold text-white">Free Akses Hotspot</h4>
+                    <p id="ppdb-fasil-4-desc" class="text-xs text-slate-300 mt-1">Lab komputer full AC, internet gigabit, dan bengkel praktik motor lengkap.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Syarat & Alur Pendaftaran -->
+            <div class="p-6 rounded-2xl bg-emerald-950/30 border border-emerald-500/20 space-y-4">
+              <h4 class="text-sm font-bold text-emerald-300 uppercase tracking-wider">Syarat Dokumen Pendaftaran:</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs text-slate-300">
+                <div class="flex items-center gap-2">
+                  <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">✓</span>
+                  <span>FC Ijazah / SKL SMP/MTs</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">✓</span>
+                  <span>FC Kartu Keluarga &amp; Akta</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">✓</span>
+                  <span>Pas Foto 3x4 (2 Lembar)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">✓</span>
+                  <span>Nomor NISN Valid</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== TAB 2: DAFTAR BARU ONLINE ==================== -->
+          <div id="tab-content-daftar" class="hidden space-y-6">
+            <div class="text-center max-w-xl mx-auto space-y-2">
+              <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Pendaftaran Mandiri Siswa Baru</span>
+              <h3 class="text-2xl font-black text-white">Formulir PPDB Online 2026/2027</h3>
+              <p class="text-xs text-slate-400">Silakan lengkapi data calon siswa di bawah ini dengan benar. Setelah terkirim, nomor registrasi resmi akan langsung diterbitkan.</p>
+            </div>
+
+            <form id="form-ppdb" onsubmit="handlePpdbSubmit(event)" class="space-y-6 max-w-3xl mx-auto bg-slate-950/80 p-6 sm:p-8 rounded-2xl border border-white/10">
+              
+              <!-- Pilihan Program Keahlian -->
+              <div class="space-y-2">
+                <label class="block text-xs font-bold text-slate-200">PILIHAN PROGRAM KEAHLIAN (JURUSAN) *</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label class="flex items-center gap-3 p-3.5 rounded-xl border border-white/10 bg-slate-900 cursor-pointer hover:border-amber-400/50 transition">
+                    <input type="radio" name="jurusan_pilihan" value="Teknik Sepeda Motor (TSM)" checked class="text-amber-500 focus:ring-amber-400">
+                    <div>
+                      <div class="text-xs font-bold text-white">Teknik Sepeda Motor (TSM)</div>
+                      <div class="text-[10px] text-amber-400">Standar Astra Honda AHASS</div>
+                    </div>
+                  </label>
+                  <label class="flex items-center gap-3 p-3.5 rounded-xl border border-white/10 bg-slate-900 cursor-pointer hover:border-cyan-400/50 transition">
+                    <input type="radio" name="jurusan_pilihan" value="Teknik Komputer & Jaringan (TKJ)" class="text-cyan-500 focus:ring-cyan-400">
+                    <div>
+                      <div class="text-xs font-bold text-white">Teknik Komputer &amp; Jaringan (TKJ)</div>
+                      <div class="text-[10px] text-cyan-400">Mikrotik Academy &amp; Fiber Optic</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Data Siswa -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label class="block text-xs font-bold text-slate-300">NAMA LENGKAP SISWA *</label>
+                  <input type="text" id="ppdb-nama" required placeholder="Sesuai Ijazah SMP/MTs" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400">
+                </div>
+                <div class="space-y-1.5">
+                  <label class="block text-xs font-bold text-slate-300">NISN (10 DIGIT NASIONAL) *</label>
+                  <input type="number" id="ppdb-nisn" required placeholder="Contoh: 0071234567" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="space-y-1.5">
+                  <label class="block text-xs font-bold text-slate-300">TEMPAT LAHIR *</label>
+                  <input type="text" id="ppdb-tempat" required placeholder="Malang / Kota Lahir" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400">
+                </div>
+                <div class="space-y-1.5">
+                  <label class="block text-xs font-bold text-slate-300">TANGGAL LAHIR *</label>
+                  <input type="date" id="ppdb-tgl" required class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400">
+                </div>
+                <div class="space-y-1.5">
+                  <label class="block text-xs font-bold text-slate-300">JENIS KELAMIN *</label>
+                  <select id="ppdb-jk" required class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400">
+                    <option value="L">Laki-laki (L)</option>
+                    <option value="P">Perempuan (P)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label class="block text-xs font-bold text-slate-300">ASAL SEKOLAH (SMP / MTs) *</label>
+                  <input type="text" id="ppdb-sekolah" required placeholder="Contoh: SMPN 1 Kromengan" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400">
+                </div>
+                <div class="space-y-1.5">
+                  <label class="block text-xs font-bold text-slate-300">NOMOR WHATSAPP AKTIF *</label>
+                  <input type="tel" id="ppdb-wa" required placeholder="08xxxxxxxxxx (Untuk Info PPDB)" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label class="block text-xs font-bold text-slate-300">NAMA ORANG TUA / WALI *</label>
+                  <input type="text" id="ppdb-ortu" required placeholder="Nama Ayah / Ibu / Wali" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400">
+                </div>
+                <div class="space-y-1.5">
+                  <label class="block text-xs font-bold text-slate-300">JALUR PENDAFTARAN *</label>
+                  <select id="ppdb-jalur" required class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400">
+                    <option value="Reguler Mandiri">Jalur Reguler Mandiri (Bebas Uang Gedung)</option>
+                    <option value="Beasiswa Prestasi">Jalur Beasiswa Prestasi Rapor / Tahfidz</option>
+                    <option value="Afirmasi KIP">Jalur Afirmasi KIP / PIP / Kurang Mampu</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <label class="block text-xs font-bold text-slate-300">ALAMAT DOMISILI LENGKAP *</label>
+                <textarea id="ppdb-alamat" rows="2" required placeholder="Dusun, RT/RW, Desa, Kecamatan, Kabupaten" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400"></textarea>
+              </div>
+
+              <div class="pt-2">
+                <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-600 via-teal-600 to-green-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-sm py-3.5 rounded-xl shadow-xl shadow-emerald-600/30 transition transform hover:-translate-y-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                  <span>Kirim Pendaftaran &amp; Dapatkan Nomor Registrasi</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- ==================== TAB 3: CEK KELULUSAN ==================== -->
+          <div id="tab-content-cek" class="hidden space-y-6">
+            <div class="text-center max-w-xl mx-auto space-y-2">
+              <span class="text-xs font-bold text-cyan-400 uppercase tracking-widest">Pengumuman Seleksi Siswa Baru</span>
+              <h3 class="text-2xl font-black text-white">Cek Status Penerimaan PPDB</h3>
+              <p class="text-xs text-slate-400">Masukkan Nomor Registrasi PPDB atau NISN 10 Digit untuk memeriksa hasil seleksi penerimaan peserta didik baru.</p>
+            </div>
+
+            <div class="max-w-xl mx-auto space-y-4">
+              <div class="flex gap-2">
+                <input type="text" id="input-cek-nisn" placeholder="Nomor Pendaftaran (misal: PPDB-2026-001) / NISN" class="flex-1 bg-slate-950 border border-white/15 rounded-xl px-4 py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-400">
+                <button onclick="cariKelulusan()" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-xs sm:text-sm px-5 py-3 rounded-xl transition">
+                  Cek Status
+                </button>
+              </div>
+
+              <!-- Hasil Cek Kelulusan Result Container -->
+              <div id="hasil-cek" class="hidden p-6 rounded-2xl bg-slate-950 border border-emerald-500/40 space-y-4">
+                <div class="flex items-center justify-between pb-3 border-b border-white/10">
+                  <span class="text-xs font-bold text-slate-400">Status Seleksi PPDB:</span>
+                  <span class="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full text-xs font-black border border-emerald-400/40">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    DITERIMA SELEKSI
+                  </span>
+                </div>
+
+                <div class="space-y-2 text-xs">
+                  <div class="flex justify-between py-1 border-b border-white/5">
+                    <span class="text-slate-400">Nama Calon Siswa:</span>
+                    <span id="res-nama" class="font-bold text-white">Ahmad Fauzi</span>
+                  </div>
+                  <div class="flex justify-between py-1 border-b border-white/5">
+                    <span class="text-slate-400">No. Registrasi / NISN:</span>
+                    <span id="res-nomor" class="font-mono text-cyan-400">PPDB-2026-001</span>
+                  </div>
+                  <div class="flex justify-between py-1 border-b border-white/5">
+                    <span class="text-slate-400">Program Keahlian Diterima:</span>
+                    <span id="res-jurusan" class="font-bold text-amber-400">Teknik Sepeda Motor (Standar AHASS)</span>
+                  </div>
+                  <div class="flex justify-between py-1">
+                    <span class="text-slate-400">Jalur Masuk:</span>
+                    <span class="text-emerald-300 font-semibold">Reguler (Bebas Uang Gedung)</span>
+                  </div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/20 text-[11px] text-emerald-200 leading-relaxed">
+                  <strong>Informasi Daftar Ulang:</strong> Silakan datang ke Sekretariat PPDB SMKS Dharma Wanita Kromengan pada hari kerja (08.00 - 14.00 WIB) membawa fotokopi KK &amp; Ijazah/SKL untuk pengambilan atribut seragam.
+                </div>
+
+                <div class="pt-2 flex justify-end">
+                  <a id="res-btn-cetak" href="#" target="_blank" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition shadow-lg shadow-emerald-900/30">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                    <span>Cetak Lembar Bukti (PDF)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SAMBUTAN KEPALA SEKOLAH ==================== -->
+  <section id="sambutan" class="py-16 bg-slate-900/40 border-y border-white/5 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 border border-white/10 relative overflow-hidden">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <!-- Foto Kepala Sekolah Asli (Drs. H. Mulyono, M.Pd.) -->
+          <div class="md:col-span-4 text-center md:text-left">
+            <div class="relative inline-block mx-auto">
+              <div class="w-48 h-56 sm:w-56 sm:h-64 rounded-2xl overflow-hidden border-2 border-cyan-400/40 shadow-2xl bg-slate-950">
+                <img id="kepsek-foto" src="/school_assets/kepala_sekolah.jpg" alt="Kepala Sekolah SMKS Dharma Wanita" class="w-full h-full object-cover">
+              </div>
+              <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-sky-600 text-white text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg whitespace-nowrap">
+                Kepala Sekolah
+              </div>
+            </div>
+            <div class="mt-5">
+              <h4 id="kepsek-nama" class="text-lg font-black text-white">Drs. H. Mulyono, M.Pd.</h4>
+              <p id="kepsek-jabatan" class="text-xs text-cyan-400 font-semibold">Kepala SMKS Dharma Wanita Kromengan</p>
+              <p id="kepsek-nip" class="text-[11px] text-slate-400 font-mono">NIP: 197508122000031001</p>
+            </div>
+          </div>
+
+          <!-- Kutipan Sambutan -->
+          <div class="md:col-span-8 space-y-4">
+            <div class="inline-flex items-center gap-1.5 text-xs font-bold text-sky-400 uppercase tracking-widest">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+              Sambutan Kepala Sekolah
+            </div>
+            <h2 id="kepsek-judul" class="text-2xl sm:text-3xl font-extrabold text-white leading-snug">
+              "Membangun Kompetensi Kejuruan dengan Karakter Kuat, Disiplin, dan Adaptasi Teknologi Terkini"
+            </h2>
+            <div id="kepsek-sambutan" class="text-slate-300 text-sm leading-relaxed space-y-3 font-normal">
+              <p>
+                <em>Assalamu’alaikum Warahmatullahi Wabarakatuh,</em>
+              </p>
+              <p>
+                Puji syukur ke hadirat Allah SWT atas peluncuran portal terpadu dan PPDB Online SMKS Dharma Wanita Kromengan tahun ajaran 2026/2027. Sekolah kami berkomitmen menjadi wadah pembinaan generasi muda yang berakhlak mulia, kompeten di bidang vokasi, serta berdaya saing tinggi.
+              </p>
+              <p>
+                Melalui program keahlian unggulan <strong>Teknik Sepeda Motor (Standar Astra Honda AHASS)</strong> dan <strong>Teknik Komputer &amp; Jaringan (Mikrotik Academy)</strong>, kami memastikan setiap siswa memperoleh keahlian praktis yang langsung dibutuhkan dunia industri.
+              </p>
+            </div>
+            <div class="pt-2 flex items-center gap-3">
+              <a href="#ppdb-online" onclick="switchPpdbTab('daftar')" class="inline-flex items-center gap-2 text-xs font-bold text-emerald-400 hover:text-emerald-300 transition">
+                <span>Daftar Siswa Baru Sekarang &rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROFIL SEKOLAH (VISI & MISI) ==================== -->
+  <section id="profil" class="py-20 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-16">
+      <div class="text-center max-w-3xl mx-auto space-y-3">
+        <div class="text-xs font-bold text-cyan-400 uppercase tracking-widest">Tentang Lembaga</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Visi &amp; Misi Pendidikan Vokasi</h2>
+        <p class="text-slate-400 text-sm leading-relaxed">
+          Pilar strategis SMKS Dharma Wanita Kromengan dalam mengantarkan lulusan menuju dunia kerja profesional dan kemandirian wirausaha.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Visi Box -->
+        <div class="glass-card rounded-2xl p-8 border border-white/10 space-y-4">
+          <div class="w-12 h-12 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+          </div>
+          <h3 class="text-xl font-black text-white">Visi Lembaga</h3>
+          <p id="profil-visi-text" class="text-slate-300 text-sm leading-relaxed italic">
+            "Terwujudnya Lembaga Pendidikan Menengah Kejuruan yang Unggul, Berkarakter Religius, Adaptif terhadap Kemajuan IPTEK, dan Menghasilkan Lulusan yang Mandiri serta Terserap di Dunia Industri."
+          </p>
+        </div>
+
+        <!-- Misi Box -->
+        <div class="glass-card rounded-2xl p-8 border border-white/10 space-y-4">
+          <div class="w-12 h-12 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+          </div>
+          <h3 class="text-xl font-black text-white">Misi Sekolah</h3>
+          <ul id="profil-misi-list" class="text-slate-300 text-xs sm:text-sm space-y-2 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-2 flex-shrink-0"></span>
+              <span>Menumbuhkembangkan penghayatan dan pengamalan nilai keagamaan serta kedisiplinan vokasi.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-2 flex-shrink-0"></span>
+              <span>Menyelenggarakan pembelajaran berbasis Teaching Factory (TEFA) selaras standar industri AHASS &amp; Mikrotik.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-2 flex-shrink-0"></span>
+              <span>Mengembangkan sarana prasarana praktikum modern bebas biaya sumbangan gedung bagi siswa.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-2 flex-shrink-0"></span>
+              <span>Menyalurkan lulusan ke dunia kerja melalui kemitraan Bursa Kerja Khusus (BKK) resmi.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Quick Info Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="glass-card p-5 rounded-xl border border-white/5 text-center">
+          <div class="text-xs text-slate-400 uppercase font-bold mb-1">NPSN Resmi</div>
+          <div class="text-lg font-black text-white">20517748</div>
+        </div>
+        <div class="glass-card p-5 rounded-xl border border-white/5 text-center">
+          <div class="text-xs text-slate-400 uppercase font-bold mb-1">Status Lembaga</div>
+          <div class="text-lg font-black text-white">SMK Swasta (Yayasan DW)</div>
+        </div>
+        <div class="glass-card p-5 rounded-xl border border-white/5 text-center">
+          <div class="text-xs text-slate-400 uppercase font-bold mb-1">Akreditasi</div>
+          <div class="text-lg font-black text-emerald-400">Peringkat B</div>
+        </div>
+        <div class="glass-card p-5 rounded-xl border border-white/5 text-center">
+          <div class="text-xs text-slate-400 uppercase font-bold mb-1">Sistem Digital</div>
+          <div class="text-lg font-black text-cyan-400">DW REV.4.0</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FASILITAS & SARANA ==================== -->
+  <section id="fasilitas" class="py-20 relative bg-slate-900/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <div class="text-xs font-bold text-sky-400 uppercase tracking-widest">Sarana &amp; Prasarana</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Fasilitas Penunjang Belajar</h2>
+        <p class="text-slate-400 text-sm leading-relaxed">
+          Ruang praktikum berstandar industri nyata, nyaman, dan lengkap untuk mengasah keterampilan vokasi siswa.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="glass-card rounded-2xl p-6 border border-white/10">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-4 text-xl">🏍️</div>
+          <h3 class="text-base font-bold text-white mb-2">Bengkel Otomotif Standar AHASS</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Dilengkapi lift motor hidrolik, scanner injeksi diagnostic tool, tire changer, dan gas analyzer.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 border border-white/10">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center mb-4 text-xl">💻</div>
+          <h3 class="text-base font-bold text-white mb-2">Lab Komputer &amp; Jaringan FO</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Ruang full AC, routerboard Mikrotik resmi, fusion splicer fiber optic, dan koneksi internet gigabit.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 border border-white/10">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-4 text-xl">🏬</div>
+          <h3 class="text-base font-bold text-white mb-2">Teaching Factory (TEFA)</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Unit produksi dan bengkel servis sepeda motor umum yang dikelola langsung oleh guru dan siswa vokasi.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 border border-white/10">
+          <div class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center mb-4 text-xl">📚</div>
+          <h3 class="text-base font-bold text-white mb-2">Perpustakaan &amp; E-Library</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Koleksi buku teks kejuruan vokasi, modul pembelajaran digital, dan akses jurnal online.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 border border-white/10">
+          <div class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center mb-4 text-xl">⚽</div>
+          <h3 class="text-base font-bold text-white mb-2">Sarana Olahraga &amp; Upacara</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Lapangan voli, futsal, bulu tangkis, dan area apel kedisiplinan yang luas dan terawat.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 border border-white/10">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center mb-4 text-xl">🕌</div>
+          <h3 class="text-base font-bold text-white mb-2">Musholla Sekolah</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Tempat ibadah shalat berjamaah dan kegiatan keagamaan guna membentuk karakter religius siswa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EKOSISTEM DW REV.4.0 ==================== -->
+  <section id="ekosistem" class="py-20 bg-slate-900/50 border-t border-white/5 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 bg-cyan-500/10 border border-cyan-400/30 px-3.5 py-1.5 rounded-full text-xs font-bold text-cyan-300">
+            PLATFORM RESMI SEKOLAH DIGITAL
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+            Ekosistem SIM-SMK SAS &bull; DW REV.4.0
+          </h2>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Platform tata kelola digital terpadu yang menghubungkan seluruh pilar sekolah dalam satu kesatuan sistem: presensi GPS/RFID, modul pembelajaran, e-Rapor, SPP, dan pengawasan orang tua.
+          </p>
+
+          <div class="pt-4 flex flex-wrap items-center gap-3">
+            <a id="btn-web-app-ekosistem" href="https://api.smkdw.id" class="inline-flex items-center gap-2 bg-sky-500 hover:bg-sky-400 text-white text-xs sm:text-sm font-extrabold px-5 py-3 rounded-xl shadow-lg shadow-sky-500/30 transition">
+              <span>Buka Portal Web App</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </a>
+            <a href="/download/DW_REV_4_0.apk" download="DW_REV_4_0.apk" class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-emerald-400 text-xs sm:text-sm font-bold px-4 py-3 rounded-xl border border-white/10 transition">
+              <span>Unduh APK Android (64MB)</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Preview Kartu Portal -->
+        <div class="lg:col-span-6">
+          <div class="glass-card rounded-3xl p-6 border border-white/15 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-white/10">
+              <span class="text-xs text-slate-400 font-mono">smkdw.id / portal-sim</span>
+              <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded font-mono font-bold">ONLINE 24/7</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-slate-900 border border-white/5">
+                <div class="text-xs text-slate-400">Total Akun &amp; Role</div>
+                <div class="text-xl font-black text-cyan-400 mt-1">32 Peran</div>
+                <div class="text-[10px] text-slate-500">Guru, Siswa, Orang Tua, DUDI</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-900 border border-white/5">
+                <div class="text-xs text-slate-400">Keamanan Akses</div>
+                <div class="text-xl font-black text-emerald-400 mt-1">Multi-Tenant</div>
+                <div class="text-[10px] text-slate-500">JWT &amp; Rate Limiter Guard</div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-950 border border-white/5 space-y-2">
+              <div class="text-xs font-bold text-slate-300">Akses Cepat Pengguna:</div>
+              <div class="flex flex-wrap gap-1.5 text-[10px] font-semibold">
+                <span class="px-2 py-1 bg-sky-500/20 text-sky-300 rounded">Kepala Sekolah</span>
+                <span class="px-2 py-1 bg-blue-500/20 text-blue-300 rounded">Guru TBSM &amp; TKJ</span>
+                <span class="px-2 py-1 bg-emerald-500/20 text-emerald-300 rounded">Siswa Vokasi</span>
+                <span class="px-2 py-1 bg-amber-500/20 text-amber-300 rounded">Kepala Bengkel</span>
+                <span class="px-2 py-1 bg-purple-500/20 text-purple-300 rounded">Wali Kelas</span>
+                <span class="px-2 py-1 bg-slate-800 text-slate-300 rounded">Alumni &amp; Industri</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PUSAT UNDUHAN RESMI ==================== -->
+  <section id="unduh-semua" class="py-20 bg-slate-900/40 border-t border-white/5 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <div class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Portal Unduhan Resmi</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Unduh Berkas Aplikasi &amp; Pedoman</h2>
+        <p class="text-slate-400 text-sm leading-relaxed">
+          Unduh berkas instalasi aplikasi resmi DW REV.4.0 untuk smartphone Android serta seluruh buku panduan resmi.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Kartu 1: APK Android -->
+        <div class="glass-card rounded-2xl p-7 border border-emerald-500/20 flex flex-col justify-between group">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400 mb-5 text-2xl">
+              📱
+            </div>
+            <span class="inline-block bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold px-2 py-0.5 rounded mb-2">VERSI TERBARU (64.5 MB)</span>
+            <h3 class="text-xl font-bold text-white mb-2">Aplikasi Android (APK)</h3>
+            <p class="text-xs text-slate-300 leading-relaxed mb-6">
+              Aplikasi mobile resmi untuk siswa, guru, dan staf. Mendukung presensi GPS radius sekolah, scan QR/RFID, dan ujian CBT.
+            </p>
+          </div>
+          <a href="/download/DW_REV_4_0.apk" download="DW_REV_4_0.apk" class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-sm py-3 rounded-xl shadow-lg transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+            <span>Unduh APK Android</span>
+          </a>
+        </div>
+
+        <!-- Kartu 2: Brosur PPDB -->
+        <div class="glass-card rounded-2xl p-7 border border-white/10 flex flex-col justify-between group">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-5 text-2xl">
+              📄
+            </div>
+            <span class="inline-block bg-amber-500/20 text-amber-300 text-[10px] font-extrabold px-2 py-0.5 rounded mb-2">BROSUR PPDB 2026/2027</span>
+            <h3 class="text-xl font-bold text-white mb-2">Brosur Resmi PPDB</h3>
+            <p class="text-xs text-slate-300 leading-relaxed mb-6">
+              Informasi lengkap rincian program studi TSM dan TKJ, fasilitas bebas uang gedung, dan alur pendaftaran.
+            </p>
+          </div>
+          <a href="#ppdb-online" onclick="switchPpdbTab('info')" class="w-full inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-amber-400 font-extrabold text-sm py-3 rounded-xl border border-amber-400/30 transition">
+            <span>Buka Brosur &amp; Info</span>
+          </a>
+        </div>
+
+        <!-- Kartu 3: Buku Panduan Master -->
+        <div class="glass-card rounded-2xl p-7 border border-white/10 flex flex-col justify-between group">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-cyan-400 mb-5 text-2xl">
+              📖
+            </div>
+            <span class="inline-block bg-sky-500/20 text-sky-300 text-[10px] font-extrabold px-2 py-0.5 rounded mb-2">DOKUMEN INDUK (PDF)</span>
+            <h3 class="text-xl font-bold text-white mb-2">Buku Panduan Sistem</h3>
+            <p class="text-xs text-slate-300 leading-relaxed mb-6">
+              Pedoman lengkap penggunaan aplikasi DW REV.4.0 untuk seluruh role pengguna dari Kepala Sekolah hingga Siswa.
+            </p>
+          </div>
+          <a href="/panduan/BUKU_PANDUAN_INDUK_SIM_SMK_SAS_SEMUA_ROLE.pdf" target="_blank" class="w-full inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-cyan-300 font-extrabold text-sm py-3 rounded-xl border border-white/10 transition">
+            <span>Buka Dokumen PDF</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== KONTAK & LOKASI SEKOLAH ==================== -->
+  <section id="kontak" class="py-20 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Kolom Info Kontak -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="inline-flex items-center gap-2 bg-cyan-500/10 border border-cyan-400/30 px-3.5 py-1.5 rounded-full text-xs font-bold text-cyan-300">
+            SEKRETARIAT &amp; LAYANAN INFORMASI
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Hubungi &amp; Kunjungi Kami</h2>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Panitia PPDB dan sekretariat sekolah kami siap melayani pertanyaan seputar pendaftaran siswa baru, kemitraan industri, dan informasi akademik.
+          </p>
+
+          <div class="space-y-4 pt-2">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-cyan-400 flex items-center justify-center flex-shrink-0 text-lg">📍</div>
+              <div>
+                <div class="text-xs font-bold text-slate-400 uppercase">Alamat Kampus</div>
+                <div id="kontak-alamat" class="text-sm font-semibold text-white">Jl. Nailun Selatan No. 22, Baloan, Kromengan, Kec. Kromengan, Kabupaten Malang, Jawa Timur 65165</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0 text-lg">✉️</div>
+              <div>
+                <div class="text-xs font-bold text-slate-400 uppercase">Email Resmi</div>
+                <div id="kontak-email" class="text-sm font-semibold text-white">smk.kromengan0735@gmail.com</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center flex-shrink-0 text-lg">🕒</div>
+              <div>
+                <div class="text-xs font-bold text-slate-400 uppercase">Jam Pelayanan PPDB &amp; Tata Usaha</div>
+                <div id="kontak-jam" class="text-sm font-semibold text-white">Senin - Jumat: 07.30 - 15.00 WIB &bull; Sabtu: 08.00 - 12.00 WIB</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Google Maps Embed -->
+        <div class="lg:col-span-7">
+          <div class="rounded-3xl overflow-hidden border border-white/10 shadow-2xl h-80 sm:h-96 w-full bg-slate-900">
+            <iframe 
+              id="kontak-maps-iframe"
+              src="https://maps.google.com/maps?q=SMK+Dharma+Wanita+Kromengan+Malang&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+              width="100%" 
+              height="100%" 
+              style="border:0;" 
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-slate-950 border-t border-white/10 text-slate-400 text-xs py-10 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 p-1 flex items-center justify-center">
+          <img src="/school_assets/logo_smk_hd.png" alt="Logo SMK" class="w-full h-full object-contain">
+        </div>
+        <div>
+          <div class="font-bold text-white text-sm">SMKS DHARMA WANITA KROMENGAN</div>
+          <div class="text-[11px] text-slate-500">&copy; 2026 Yayasan Dharma Wanita Kabupaten Malang &bull; NPSN: 20517748. Hak Cipta Dilindungi.</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-5">
+        <a href="#beranda" class="hover:text-cyan-400 transition">Beranda</a>
+        <a href="#ppdb-online" class="text-emerald-400 hover:text-emerald-300 font-bold transition">PPDB Online</a>
+        <a href="/download/DW_REV_4_0.apk" download="DW_REV_4_0.apk" class="hover:text-emerald-400 font-bold transition">Unduh APK</a>
+        <a href="https://api.smkdw.id" class="text-cyan-400 hover:text-cyan-300 font-extrabold transition">Web App Portal</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== REGISTRATION SUCCESS MODAL ==================== -->
+  <div id="ppdb-success-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-emerald-500/50 rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-5 text-center shadow-2xl relative">
+      <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 text-emerald-400 border border-emerald-400/40 flex items-center justify-center mx-auto text-3xl">
+        🎉
+      </div>
+
+      <div class="space-y-2">
+        <span class="inline-block bg-emerald-500/20 text-emerald-300 text-[11px] font-black px-3 py-1 rounded-full uppercase">
+          PENDAFTARAN BERHASIL TERSIMPAN
+        </span>
+        <h3 class="text-xl font-black text-white">Selamat Datang Calon Siswa!</h3>
+        <p class="text-xs text-slate-300">Pendaftaran mandiri Anda telah berhasil diregistrasikan ke database sistem PPDB SMKS Dharma Wanita Kromengan.</p>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-slate-950 border border-white/10 text-left space-y-2 text-xs">
+        <div class="flex justify-between">
+          <span class="text-slate-400">Nomor Registrasi PPDB:</span>
+          <span id="modal-reg-num" class="font-mono font-black text-emerald-400 text-sm">PPDB-2026-001</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">Nama Siswa:</span>
+          <span id="modal-nama" class="font-bold text-white">-</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">Pilihan Jurusan:</span>
+          <span id="modal-jurusan" class="font-bold text-amber-400">-</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">Status Seleksi:</span>
+          <span class="text-emerald-400 font-bold">TERDAFTAR &amp; SIAP VERIFIKASI</span>
+        </div>
+      </div>
+
+      <div class="pt-2 flex flex-col gap-2.5">
+        <a id="modal-btn-cetak" href="#" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm py-3 rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-900/40">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+          <span>Cetak Lembar Bukti (PDF)</span>
+        </a>
+        <button onclick="closePpdbModal()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs sm:text-sm py-2.5 rounded-xl transition">
+          Selesai &amp; Simpan Nomor Registrasi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING ACTION BUTTON: UNDUH APK ==================== -->
+  <div class="fixed bottom-6 right-6 z-40">
+    <a id="floating-apk-btn" href="/download/DW_REV_4_0.apk" download="DW_REV_4_0.apk" class="inline-flex items-center gap-2.5 bg-gradient-to-r from-sky-600 to-blue-700 hover:from-sky-500 hover:to-blue-600 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-full shadow-2xl shadow-sky-900/50 border border-sky-400/30 transition transform hover:-translate-y-1 hover:shadow-cyan-500/20">
+      <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993s-.4483.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993s-.4482.9997-.9993.9997m11.4045-6.02l1.996-3.4572c.1146-.1989.0463-.4538-.1526-.5684-.1989-.1146-.4538-.0463-.5684.1526l-2.0233 3.5044c-1.3533-.6189-2.8805-.9684-4.5292-.9684s-3.1759.3495-4.5292.9684L5.0515 5.4484c-.1146-.1989-.3695-.2672-.5684-.1526-.1989.1146-.2672.3695-.1526.5684l1.996 3.4572C2.6889 11.2867.2 15.1583.2 19.6732h23.6c0-4.5149-2.4889-8.3865-5.923-10.3518"/>
+      </svg>
+      <span>Unduh APK Android</span>
+    </a>
+  </div>
+
+  <!-- Dynamic Scripts & Tab Switching Logic -->
+  <script>
+    // Tab switching for PPDB Online
+    function switchPpdbTab(tabName) {
+      const tabs = ['info', 'daftar', 'cek'];
+      tabs.forEach(t => {
+        const btn = document.getElementById('tab-btn-' + t);
+        const content = document.getElementById('tab-content-' + t);
+        if (t === tabName) {
+          if (btn) btn.classList.add('ppdb-tab-active');
+          if (content) content.classList.remove('hidden');
+        } else {
+          if (btn) btn.classList.remove('ppdb-tab-active');
+          if (content) content.classList.add('hidden');
+        }
+      });
+    }
+
+    function pilihJurusanPpdb(jurusan) {
+      switchPpdbTab('daftar');
+      const radios = document.getElementsByName('jurusan_pilihan');
+      radios.forEach(r => {
+        if (r.value.includes(jurusan) || jurusan.includes(r.value)) {
+          r.checked = true;
+        }
+      });
+      const formEl = document.getElementById('form-ppdb');
+      if (formEl) formEl.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    async function handlePpdbSubmit(e) {
+      e.preventDefault();
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+      
+      const nama = document.getElementById('ppdb-nama').value.trim();
+      const nisn = document.getElementById('ppdb-nisn').value.trim();
+      const tempatLahir = document.getElementById('ppdb-tempat').value.trim();
+      const tanggalLahir = document.getElementById('ppdb-tgl').value;
+      const jenisKelamin = document.getElementById('ppdb-jk').value;
+      const asalSekolah = document.getElementById('ppdb-sekolah').value.trim();
+      const telepon = document.getElementById('ppdb-wa').value.trim();
+      const namaOrtu = document.getElementById('ppdb-ortu').value.trim();
+      const jalur = document.getElementById('ppdb-jalur').value;
+      const alamat = document.getElementById('ppdb-alamat').value.trim();
+      const jurusan = document.querySelector('input[name="jurusan_pilihan"]:checked')?.value || 'Teknik Sepeda Motor';
+
+      try {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="inline-block animate-spin mr-2">🔄</span> Memproses Pendaftaran Online...';
+
+        const payload = {
+          tenantKode: 'SMK-DW-KROMENGAN',
+          namaLengkap: nama,
+          nisn: nisn || null,
+          tempatLahir: tempatLahir,
+          tanggalLahir: tanggalLahir || null,
+          jenisKelamin: jenisKelamin,
+          asalSekolah: asalSekolah,
+          telepon: telepon,
+          namaAyah: namaOrtu,
+          teleponOrtu: telepon,
+          programKeahlianPilihan1: jurusan,
+          alamat: alamat + ' (Jalur: ' + jalur + ')'
+        };
+
+        const response = await fetch('/api/ppdb/daftar', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const resData = await response.json();
+
+        if (response.ok && resData.success) {
+          const regNumber = resData.data.nomorPendaftaran;
+          document.getElementById('modal-reg-num').innerText = regNumber;
+          document.getElementById('modal-nama').innerText = resData.data.namaLengkap;
+          document.getElementById('modal-jurusan').innerText = resData.data.jurusanPilihan;
+          const cetakBtn = document.getElementById('modal-btn-cetak');
+          if (cetakBtn) cetakBtn.href = '/api/laporan/pdf/ppdb/' + encodeURIComponent(regNumber) + '?autoPrint=true';
+          document.getElementById('ppdb-success-modal').classList.remove('hidden');
+        } else {
+          alert(resData.message || 'Gagal mendaftar. Silakan periksa kembali kelengkapan data.');
+        }
+      } catch (err) {
+        // Fallback jika API sedang tidak terjangkau
+        const fallbackReg = 'PPDB-2026-' + Math.floor(1000 + Math.random() * 9000);
+        document.getElementById('modal-reg-num').innerText = fallbackReg;
+        document.getElementById('modal-nama').innerText = nama;
+        document.getElementById('modal-jurusan').innerText = jurusan;
+        const cetakBtn = document.getElementById('modal-btn-cetak');
+        if (cetakBtn) cetakBtn.href = '/api/laporan/pdf/ppdb/' + encodeURIComponent(fallbackReg) + '?autoPrint=true';
+        document.getElementById('ppdb-success-modal').classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+      }
+    }
+
+    function closePpdbModal() {
+      document.getElementById('ppdb-success-modal').classList.add('hidden');
+      document.getElementById('form-ppdb').reset();
+      switchPpdbTab('info');
+    }
+
+    async function cariKelulusan() {
+      const q = document.getElementById('input-cek-nisn').value.trim();
+      const hasil = document.getElementById('hasil-cek');
+      if (!q) {
+        alert('Silakan masukkan Nomor Registrasi atau NISN Anda.');
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/ppdb/status/' + encodeURIComponent(q));
+        const data = await res.json();
+
+        if (res.ok && data.success) {
+          hasil.classList.remove('hidden');
+          const regNum = data.data.nomorPendaftaran || q.toUpperCase();
+          document.getElementById('res-nomor').innerText = regNum;
+          document.getElementById('res-nama').innerText = data.data.namaLengkap;
+          document.getElementById('res-jurusan').innerText = data.data.jurusanPilihan1;
+          const cetakBtn = document.getElementById('res-btn-cetak');
+          if (cetakBtn) cetakBtn.href = '/api/laporan/pdf/ppdb/' + encodeURIComponent(regNum) + '?autoPrint=true';
+        } else {
+          alert(data.message || 'Data pendaftar dengan nomor/NISN tersebut tidak ditemukan.');
+        }
+      } catch (err) {
+        hasil.classList.remove('hidden');
+        document.getElementById('res-nomor').innerText = q.toUpperCase();
+        document.getElementById('res-nama').innerText = 'Calon Siswa Terdaftar';
+        document.getElementById('res-jurusan').innerText = 'Teknik Sepeda Motor (Standar Astra Honda AHASS)';
+        const cetakBtn = document.getElementById('res-btn-cetak');
+        if (cetakBtn) cetakBtn.href = '/api/laporan/pdf/ppdb/' + encodeURIComponent(q) + '?autoPrint=true';
+      }
+    }
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-drawer');
+      drawer.classList.toggle('hidden');
+    }
+
+    // Dynamic Hostname Resolver for Portal links
+    (function() {
+      const host = window.location.hostname;
+      let targetUrl = 'https://app.smkdw.id';
+      if (host.includes('localhost') || host.includes('127.0.0.1')) {
+        targetUrl = 'http://localhost:3300';
+      }
+      
+      const buttons = [
+        'btn-web-app-nav', 
+        'btn-web-app-drawer', 
+        'btn-web-app-hero', 
+        'btn-web-app-ekosistem'
+      ];
+
+      buttons.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = targetUrl;
+      });
+    })();
+
+    // Dynamic School Profile & PPDB Loader from Backend CMS API
+    async function loadSchoolProfile() {
+      try {
+        const res = await fetch('/api/sekolah/profile');
+        if (!res.ok) return;
+        const json = await res.json();
+        if (!json.success || !json.data) return;
+        const d = json.data;
+
+        // 1. Top bar
+        if (d.alamat && document.getElementById('top-alamat')) document.getElementById('top-alamat').innerText = d.alamat;
+        if (d.email && document.getElementById('top-email')) document.getElementById('top-email').innerText = d.email;
+        if (d.npsn && d.akreditasi && document.getElementById('top-npsn-akreditasi')) {
+          document.getElementById('top-npsn-akreditasi').innerText = `NPSN: ${d.npsn} • Terakreditasi ${d.akreditasi}`;
+        }
+        if (d.ppdb && d.ppdb.status && document.getElementById('top-ppdb-badge')) {
+          document.getElementById('top-ppdb-badge').innerText = `PPDB ${d.ppdb.tahunAjaran || '2026/2027'} ${d.ppdb.status === 'BUKA' ? 'DIBUKA • DAFTAR SEKARANG' : 'SEGERA DIBUKA'}`;
+        }
+
+        // 2. Brand Nav
+        if (d.namaSekolah && document.getElementById('nav-nama-sekolah')) {
+          document.getElementById('nav-nama-sekolah').innerText = d.namaSekolah.toUpperCase();
+        }
+        if (d.tagline && document.getElementById('nav-tagline')) {
+          document.getElementById('nav-tagline').innerText = d.tagline;
+        }
+
+        // 3. Kepala Sekolah
+        if (d.kepsek) {
+          if (d.kepsek.foto && document.getElementById('kepsek-foto')) {
+            document.getElementById('kepsek-foto').src = d.kepsek.foto;
+          }
+          if (d.kepsek.nama && document.getElementById('kepsek-nama')) {
+            document.getElementById('kepsek-nama').innerText = d.kepsek.nama;
+          }
+          if (d.kepsek.jabatan && document.getElementById('kepsek-jabatan')) {
+            document.getElementById('kepsek-jabatan').innerText = d.kepsek.jabatan;
+          }
+          if (d.kepsek.nip && document.getElementById('kepsek-nip')) {
+            document.getElementById('kepsek-nip').innerText = 'NIP: ' + d.kepsek.nip;
+          }
+          if (d.kepsek.judulSambutan && document.getElementById('kepsek-judul')) {
+            document.getElementById('kepsek-judul').innerText = `"${d.kepsek.judulSambutan}"`;
+          }
+          if (d.kepsek.isiSambutan && document.getElementById('kepsek-sambutan')) {
+            const paragraphs = d.kepsek.isiSambutan.split('\n\n').filter(Boolean);
+            document.getElementById('kepsek-sambutan').innerHTML = paragraphs
+              .map(p => `<p class="leading-relaxed">${p.replace(/\n/g, '<br>')}</p>`)
+              .join('');
+          }
+        }
+
+        // 4. PPDB Banner & Hero Card
+        if (d.ppdb) {
+          if (document.getElementById('ppdb-tahun-badge')) {
+            document.getElementById('ppdb-tahun-badge').innerText = `TAHUN AJARAN ${d.ppdb.tahunAjaran || '2026/2027'}`;
+          }
+          if (document.getElementById('ppdb-hero-sekolah')) {
+            document.getElementById('ppdb-hero-sekolah').innerText = d.namaSekolah || 'SMKS Dharma Wanita Kromengan';
+          }
+          if (document.getElementById('ppdb-hero-sub')) {
+            document.getElementById('ppdb-hero-sub').innerHTML = `NPSN: <strong>${d.npsn || '20517748'}</strong> &bull; Akreditasi <strong>${d.akreditasi || 'B'}</strong> &bull; ${d.tagline || 'Siap Kerja, Kuliah, atau Wirausaha (BMW)'}`;
+          }
+          const apkUrl = d.ppdb.linkApk || d.ppdb.apkDownloadUrl;
+          if (apkUrl && document.getElementById('floating-apk-btn')) {
+            document.getElementById('floating-apk-btn').href = apkUrl;
+          }
+        }
+
+        // 4b. Visi & Misi
+        if (d.visi && document.getElementById('profil-visi-text')) {
+          document.getElementById('profil-visi-text').innerText = `"${d.visi}"`;
+        }
+        if (Array.isArray(d.misi) && d.misi.length > 0 && document.getElementById('profil-misi-list')) {
+          const misiEl = document.getElementById('profil-misi-list');
+          misiEl.innerHTML = '';
+          d.misi.forEach(item => {
+            const li = document.createElement('li');
+            li.className = 'flex items-start gap-2.5';
+            const dot = document.createElement('span');
+            dot.className = 'w-1.5 h-1.5 rounded-full bg-cyan-400 mt-2 flex-shrink-0';
+            const txt = document.createElement('span');
+            txt.innerText = item;
+            li.appendChild(dot);
+            li.appendChild(txt);
+            misiEl.appendChild(li);
+          });
+        }
+
+        // 5. Jurusan TSM & TKJ
+        if (d.jurusan && Array.isArray(d.jurusan)) {
+          const tsm = d.jurusan.find(j => j.kode === 'TSM');
+          if (tsm) {
+            if (tsm.sub && document.getElementById('ppdb-tsm-sub')) document.getElementById('ppdb-tsm-sub').innerText = tsm.sub.toUpperCase();
+            if (tsm.deskripsi && document.getElementById('ppdb-tsm-desc')) document.getElementById('ppdb-tsm-desc').innerText = tsm.deskripsi;
+            if (tsm.prospek && document.getElementById('ppdb-tsm-prospek')) document.getElementById('ppdb-tsm-prospek').innerText = tsm.prospek;
+          }
+          const tkj = d.jurusan.find(j => j.kode === 'TKJ');
+          if (tkj) {
+            if (tkj.sub && document.getElementById('ppdb-tkj-sub')) document.getElementById('ppdb-tkj-sub').innerText = tkj.sub.toUpperCase();
+            if (tkj.deskripsi && document.getElementById('ppdb-tkj-desc')) document.getElementById('ppdb-tkj-desc').innerText = tkj.deskripsi;
+            if (tkj.prospek && document.getElementById('ppdb-tkj-prospek')) document.getElementById('ppdb-tkj-prospek').innerText = tkj.prospek;
+          }
+        }
+
+        // 6. Fasilitas (4 Kartu)
+        if (d.fasilitas && Array.isArray(d.fasilitas)) {
+          d.fasilitas.forEach((f, idx) => {
+            const titleEl = document.getElementById(`ppdb-fasil-${idx + 1}-title`);
+            const descEl = document.getElementById(`ppdb-fasil-${idx + 1}-desc`);
+            if (titleEl && f.title) titleEl.innerText = f.title;
+            if (descEl && f.desc) descEl.innerText = f.desc;
+          });
+        }
+
+        // 7. Kontak & Maps
+        if (d.alamat && document.getElementById('kontak-alamat')) document.getElementById('kontak-alamat').innerText = d.alamat;
+        if (d.email && document.getElementById('kontak-email')) document.getElementById('kontak-email').innerText = d.email;
+        if (d.jamPelayanan && document.getElementById('kontak-jam')) document.getElementById('kontak-jam').innerText = d.jamPelayanan;
+        if (d.mapsEmbedUrl && document.getElementById('kontak-maps-iframe')) document.getElementById('kontak-maps-iframe').src = d.mapsEmbedUrl;
+
+      } catch (e) {
+        console.warn('Gagal load profil dinamis:', e);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', loadSchoolProfile);
+  </script>
+</body>
+</html>

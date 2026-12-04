@@ -1,0 +1,47 @@
+# Environment variables
+.env
+.env*.local
+
+# Sensitive credentials & account dumps
+DAFTAR_AKUN*.txt
+akun.txt
+daftar-akun.txt
+
+# Backups
+backups/*.sql
+backups/*.sql.gz
+backups/.tmp_*
+
+# Node & Build artifacts
+node_modules/
+.next/
+dist/
+build/
+
+# Temporary audit/scratch files & built installers
+scratch/
+scratch_*.png
+test_*.xlsx
+*.apk
+*.exe
+*.ogg
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Android Signing & Release Bundles
+*.jks
+*.keystore
+key.properties
+*.aab
+*.zip
+
+# Cloudflared / Tunnel secrets if any
+*.pem
+*.key
+credentials.json
+backend/backups/
+mobile_app/.dart_tool/
+mobile_app/build/
+backend/.next/

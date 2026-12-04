@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1012 638" width="1012" height="638">
+  <defs>
+    <linearGradient id="headerGradBack" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E3A8A" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <clipPath id="cardClipBack">
+      <rect x="0" y="0" width="1012" height="638" rx="38" ry="38" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClipBack)">
+    <rect width="1012" height="638" fill="#F8FAFC" />
+
+    <!-- Safe Margins Guide (3mm / 36px) -->
+    <rect x="36" y="36" width="940" height="566" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="8,6" />
+
+    <!-- Header Strip -->
+    <rect x="0" y="0" width="1012" height="100" fill="url(#headerGradBack)" />
+    <text x="506" y="55" font-family="Arial, sans-serif" font-weight="900" font-size="24" fill="#FFFFFF" text-anchor="middle" letter-spacing="2">KETENTUAN KARTU TANDA PELAJAR</text>
+    <text x="506" y="82" font-family="Arial, sans-serif" font-size="13" fill="#93C5FD" text-anchor="middle">SMKS DHARMA WANITA KROMENGAN KABUPATEN MALANG</text>
+
+    <!-- Rules Container -->
+    <rect x="60" y="125" width="892" height="350" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+
+    <g font-family="Arial, sans-serif" font-size="14" fill="#334155">
+      <text x="90" y="170" font-weight="bold" fill="#1E3A8A">1. Kepemilikan &amp; Keabsahan:</text>
+      <text x="110" y="195">Kartu ini adalah identitas resmi siswa SMKS Dharma Wanita Kromengan dan tidak dapat dipindahtangankan.</text>
+
+      <text x="90" y="240" font-weight="bold" fill="#1E3A8A">2. Fungsi Multi-Layanan Digital (Smart RFID &amp; Barcode):</text>
+      <text x="110" y="265">Digunakan untuk Presensi Kehadiran RFID, Peminjaman Buku Perpustakaan, dan Transaksi Kantin/Koperasi Sekolah.</text>
+
+      <text x="90" y="310" font-weight="bold" fill="#1E3A8A">3. Kewajiban Pemegang Kartu:</text>
+      <text x="110" y="335">Wajib dibawa setiap hari saat kegiatan belajar mengajar serta kegiatan resmi sekolah lainnya.</text>
+
+      <text x="90" y="380" font-weight="bold" fill="#1E3A8A">4. Kehilangan &amp; Penemuan:</text>
+      <text x="110" y="405">Bila kartu hilang atau rusak segera lapor ke Tata Usaha (KTU). Bagi yang menemukan kartu ini mohon kembalikan</text>
+      <text x="110" y="428">ke alamat: Jl. Nailun Selatan No. 22, Kromengan, Kab. Malang | Telp: (0341) 385555</text>
+    </g>
+
+    <!-- Barcode Strip at Bottom -->
+    <rect x="60" y="495" width="892" height="85" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,3" />
+    <text x="506" y="535" font-family="monospace" font-size="20" font-weight="bold" fill="#0F172A" text-anchor="middle" letter-spacing="8">||| | || |||| | | ||||| || ||| || ||||</text>
+    <text x="506" y="565" font-family="Arial, sans-serif" font-size="12" fill="#64748B" text-anchor="middle">AREA BARCODE 1D / 2D KARTU PELAJAR (20241001)</text>
+
+    <!-- Footer Accent -->
+    <rect x="0" y="605" width="1012" height="33" fill="#D97706" />
+  </g>
+</svg>

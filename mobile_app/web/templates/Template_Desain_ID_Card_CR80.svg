@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1012 638" width="1012" height="638">
+  <defs>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E3A8A" />
+      <stop offset="50%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#3B82F6" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="2,2"/>
+    </pattern>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="1012" height="638" rx="38" ry="38" />
+    </clipPath>
+  </defs>
+
+  <!-- Card Background with Rounded Corners -->
+  <g clip-path="url(#cardClip)">
+    <!-- Base Canvas -->
+    <rect width="1012" height="638" fill="#FFFFFF" />
+    <rect width="1012" height="638" fill="url(#gridPattern)" opacity="0.6" />
+
+    <!-- Safe Margins Guide (3mm / 36px) -->
+    <rect x="36" y="36" width="940" height="566" fill="none" stroke="#93C5FD" stroke-width="2" stroke-dasharray="8,6" />
+
+    <!-- Header Branding Zone -->
+    <path d="M 0,0 L 1012,0 L 1012,140 L 0,165 Z" fill="url(#headerGrad)" />
+    <path d="M 0,165 L 1012,140 L 1012,155 L 0,178 Z" fill="url(#accentGrad)" />
+
+    <!-- Header Text Guides -->
+    <text x="506" y="55" font-family="Arial, sans-serif" font-weight="900" font-size="28" fill="#FFFFFF" text-anchor="middle" letter-spacing="2">SMK DHARMA WANITA KROMENGAN</text>
+    <text x="506" y="90" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#FDE047" text-anchor="middle" letter-spacing="1">KARTU TANDA PELAJAR DIGITAL (CR80 STANDARD)</text>
+    <text x="506" y="118" font-family="Arial, sans-serif" font-size="13" fill="#E0E7FF" text-anchor="middle">NPSN: 20517748 • Akreditasi B • Jl. Nailun Selatan No. 22 Kromengan, Malang</text>
+
+    <!-- Photo 3x4 Zone Guide -->
+    <rect x="75" y="215" width="220" height="290" rx="14" fill="#F1F5F9" stroke="#3B82F6" stroke-width="3" stroke-dasharray="6,4" />
+    <text x="185" y="350" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#64748B" text-anchor="middle">AREA PAS FOTO 3x4</text>
+    <text x="185" y="375" font-family="Arial, sans-serif" font-size="13" fill="#94A3B8" text-anchor="middle">(28mm × 37mm)</text>
+
+    <!-- Student Details Area Guide -->
+    <rect x="325" y="210" width="410" height="300" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+    <text x="345" y="245" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#64748B">NAMA SISWA</text>
+    <text x="345" y="275" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#0F172A">MUHAMMAD RIZKY PRATAMA</text>
+    <line x1="345" y1="290" x2="710" y2="290" stroke="#E2E8F0" stroke-width="1.5" />
+
+    <text x="345" y="320" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#64748B">NIS / NISN</text>
+    <text x="345" y="342" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#1E40AF">20241001 / 0071234567</text>
+
+    <text x="345" y="380" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#64748B">KOMPETENSI KEAHLIAN / JURUSAN</text>
+    <text x="345" y="402" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#0F172A">Teknik Sepeda Motor (Astra AHASS)</text>
+
+    <text x="345" y="440" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#64748B">TEMPAT, TANGGAL LAHIR</text>
+    <text x="345" y="462" font-family="Arial, sans-serif" font-size="14" fill="#334155">Malang, 12 Maret 2008</text>
+
+    <text x="345" y="495" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#10B981">MASA BERLAKU: SELAMA MENJADI SISWA AKTIF</text>
+
+    <!-- QR Code / Barcode Zone Guide -->
+    <rect x="760" y="215" width="180" height="180" rx="14" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2" stroke-dasharray="5,4" />
+    <text x="850" y="300" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#3B82F6" text-anchor="middle">QR CODE /</text>
+    <text x="850" y="325" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#3B82F6" text-anchor="middle">RFID ZONE</text>
+    <text x="850" y="350" font-family="Arial, sans-serif" font-size="11" fill="#64748B" text-anchor="middle">Presensi &amp; Kantin</text>
+
+    <!-- Tanda Tangan Kepsek Guide -->
+    <rect x="760" y="410" width="180" height="100" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" />
+    <text x="850" y="432" font-family="Arial, sans-serif" font-size="11" fill="#475569" text-anchor="middle">Malang, Juli 2026</text>
+    <text x="850" y="450" font-family="Arial, sans-serif" font-size="10" fill="#64748B" text-anchor="middle">Kepala Sekolah</text>
+    <text x="850" y="495" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle">Drs. H. Mulyono, M.Pd.</text>
+
+    <!-- Footer Security Stripe -->
+    <rect x="0" y="590" width="1012" height="48" fill="#1E3A8A" />
+    <text x="506" y="620" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#93C5FD" text-anchor="middle" letter-spacing="1">CR80 ISO 7810 (85.6mm × 54mm @ 300DPI) • STANDAR SISTEM INFORMASI AKADEMIK SMK SAS</text>
+  </g>
+</svg>
